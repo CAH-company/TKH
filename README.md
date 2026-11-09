@@ -1,0 +1,99 @@
+# TMHiZK – strona internetowa
+
+Nowa strona Towarzystwa Miłośników Historii i Zabytków Krakowa.
+
+- `web/` – publiczna strona (Next.js, **statyczny eksport** → `web/out/`)
+- `studio/` – panel redakcyjny Sanity (hostowany na `*.sanity.studio`)
+- `scripts/migrate/` – migracja treści ze starej Joomli
+- `redirects.json` – stare adresy → nowe (generowane)
+
+## Dla dewelopera
+
+```bash
+corepack enable          # pnpm
+pnpm install
+cp .env.example .env.local   # uzupełnij project ID
+pnpm --filter web dev        # http://localhost:3000
+pnpm --filter studio dev     # http://localhost:3333
+pnpm --filter web build      # → web/out (wrzucasz na dowolny hosting)
+pnpm --filter studio deploy  # wdrożenie panelu
+pnpm typegen                 # typy TS z schematów/zapytań
+```
+
+Bez `NEXT_PUBLIC_SANITY_PROJECT_ID` strona buduje się z **danych przykładowych** (`web/src/sanity/sample.ts`) – do podglądu wyglądu.
+
+Zmienne `web/` dla Next.js czytane są z `web/.env.local` (skopiuj tam część „web”).
+
+### Pierwsze uruchomienie Sanity
+
+1. `pnpm --filter studio exec sanity login` → `sanity init --env` lub utwórz projekt na sanity.io/manage (plan Free).
+2. Wpisz project ID do `.env.local`, `web/.env.local`, `studio/.env` (`SANITY_STUDIO_PROJECT_ID`).
+3. Dataset `production` – **publiczny** (treść i tak jest publiczna; nie potrzeba tokenu do odczytu).
+4. **API → CORS origins:** tylko `http://localhost:3000`, `http://localhost:3333`, domena produkcyjna, domena Studio. Bez „Allow credentials” poza Studio.
+5. `pnpm --filter studio deploy`.
+
+### Publikacja → przebudowa strony
+
+`.github/workflows/build-deploy.yml` buduje stronę na push do `main` oraz na `repository_dispatch` (`sanity-publish`).
+
+- GitHub → Settings → Variables: `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SITE_URL`.
+- Sanity → API → Webhooks: URL `https://api.github.com/repos/<owner>/<repo>/dispatches`, metoda POST, filtr `_type in ["post","sponsor","page","publication","event","siteSettings","category"]`, body `{"event_type":"sanity-publish"}`, nagłówki `Authorization: Bearer <fine-grained PAT z uprawnieniem Contents: write tylko do tego repo>`, `Accept: application/vnd.github+json`.
+- **TODO:** krok deploy – do uzupełnienia po wyborze hostingu (przykłady w pliku workflow).
+
+Sponsorzy z datami ważności: filtr liczony **na dzień builda**. Jeśli ważność ma się zmieniać bez publikacji, dodaj do workflow `schedule: - cron: '0 3 * * *'`.
+
+### Hosting – nagłówki i przekierowania
+
+W `web/public/` są szablony, kopiowane do `out/`:
+
+- `_headers`, `_redirects` – Cloudflare Pages / Netlify
+- `.htaccess` – Apache (hosting współdzielony)
+
+Po wyborze hostingu usuń niepotrzebne. CSP wymaga `'unsafe-inline'` dla skryptów (Next.js wstawia inline skrypty startowe w statycznym eksporcie).
+
+### Migracja ze starej strony
+
+```bash
+pnpm --filter migrate crawl          # pobiera starą stronę do scripts/migrate/.cache (bez zapisu do Sanity)
+pnpm --filter migrate import-content --dry-run
+pnpm --filter migrate import-content # wymaga SANITY_WRITE_TOKEN w .env.local
+pnpm --filter migrate redirects      # redirects.json + reguły w .htaccess/_redirects
+```
+
+Skrypty są idempotentne (`_id` z oryginalnego URL, `createOrReplace`). Daty publikacji pochodzą z kanału RSS starej strony; artykuły bez daty dostają `2000-01-01` i ostrzeżenie w logu – do poprawy ręcznie (lub z eksportu bazy Joomli). Po migracji **usuń token zapisu** w Sanity. Obrazy dostają `alt` „TODO: …” – redakcja powinna je uzupełnić.
+
+### Bezpieczeństwo
+
+- Frontend nie zawiera sekretów – tylko `NEXT_PUBLIC_SANITY_PROJECT_ID` i `NEXT_PUBLIC_SANITY_DATASET`.
+- Tokeny tylko w `.env.local` (ignorowane przez git) i GitHub Secrets.
+- Treść z CMS renderowana wyłącznie przez Portable Text (bez surowego HTML).
+- `pnpm audit` uruchamiany w CI.
+
+---
+
+## Dla redaktorów (instrukcja dla Towarzystwa)
+
+### Konta
+
+- Każdy redaktor ma **własne konto** Sanity (zaproszenie od administratora: sanity.io/manage → Members → Invite). **Nie udostępniamy haseł.**
+- Logowanie przez Google lub e-mail; **włącz weryfikację dwuetapową (2FA)** na koncie Google / Sanity.
+- Role: **Administrator** – 1–2 osoby (zarządzają kontami); **Editor** – pozostali.
+- Gdy ktoś przestaje być redaktorem, administrator usuwa go z projektu.
+
+### Jak dodać aktualność
+
+1. Wejdź na adres panelu (TODO: `https://tmhizk.sanity.studio`) i zaloguj się.
+2. **Aktualności** → przycisk **+** (lub „Create”).
+3. Wpisz **Tytuł**, przy **Adres (slug)** kliknij **Generate**.
+4. Uzupełnij **Zajawkę**, dodaj **Zdjęcie główne** i **koniecznie opis obrazu** (tekst alternatywny).
+5. Napisz **Treść** – nagłówki, listy, linki; obrazy i pliki PDF dodasz przyciskiem „+” w edytorze.
+6. Kliknij **Publish**. Strona odświeży się sama w ciągu kilku minut.
+
+Ważną aktualność możesz zaznaczyć jako **Przypięta na górze**.
+
+### Jak dodać sponsora
+
+1. **Sponsorzy i partnerzy** → **+**.
+2. Nazwa, logo (z opisem), adres strony, **Poziom** (Mecenas / Partner / Sponsor / Patronat).
+3. **Kolejność** – mniejsza liczba = wyżej. Opcjonalnie **Widoczny od / do**.
+4. Aby ukryć sponsora bez usuwania – odznacz **Aktywny**. Kliknij **Publish**.
