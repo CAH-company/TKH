@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+**/.next
+**/out
+**/dist
+**/.sanity
+web/src/sanity/types.ts
+studio/schema.json
+CLAUDE.md
