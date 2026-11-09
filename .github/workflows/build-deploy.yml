@@ -1,0 +1,59 @@
+name: Build & deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Triggered by a Sanity webhook (POST /repos/{owner}/{repo}/dispatches, event_type: sanity-publish)
+  repository_dispatch:
+    types: [sanity-publish]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+      NEXT_PUBLIC_SANITY_DATASET: ${{ vars.SANITY_DATASET || 'production' }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://www.tmhzk.krakow.pl' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter web lint
+      - run: pnpm --filter web typecheck
+      - run: pnpm --filter web build
+      - run: pnpm audit --prod --audit-level high
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: web/out
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      # TODO: choose hosting, then replace this step. Examples:
+      #  - Cloudflare Pages: cloudflare/wrangler-action@v3  (command: pages deploy out --project-name=tmhizk)
+      #  - Netlify: npx netlify-cli deploy --dir=out --prod  (NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID secrets)
+      #  - Shared hosting (SFTP): lftp mirror -R --delete out/ /public_html  (SFTP_* secrets)
+      - run: echo "Deploy step not configured yet – see TODO in .github/workflows/build-deploy.yml"
