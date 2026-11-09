@@ -1,0 +1,60 @@
+import type { Metadata } from 'next'
+import { getSettings } from '@/sanity/fetch'
+import { PageHeader } from '@/components/PageHeader'
+import { buildMetadata } from '@/lib/seo'
+import { t } from '@/lib/dict'
+
+export const metadata: Metadata = buildMetadata({ title: t.contact, path: '/kontakt/' })
+
+export default async function ContactPage() {
+  const s = await getSettings()
+  const mapHref =
+    s.mapUrl ||
+    (s.address
+      ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(s.address.replace(/\n/g, ', '))}`
+      : undefined)
+  return (
+    <>
+      <PageHeader title={t.contact} />
+      <div className="container-page py-14">
+        <dl className="grid max-w-3xl gap-8 text-lg sm:grid-cols-2">
+          {s.address && (
+            <div>
+              <dt className="eyebrow">{t.address}</dt>
+              <dd className="mt-2 whitespace-pre-line">{s.address}</dd>
+              {mapHref && (
+                <dd className="mt-3">
+                  <a href={mapHref} target="_blank" rel="noopener noreferrer">
+                    {t.map} <span className="sr-only">{t.opensInNewTab}</span>
+                  </a>
+                </dd>
+              )}
+            </div>
+          )}
+          {s.email && (
+            <div>
+              <dt className="eyebrow">{t.email}</dt>
+              <dd className="mt-2">
+                <a href={`mailto:${s.email}`}>{s.email}</a>
+              </dd>
+            </div>
+          )}
+          {s.phone && (
+            <div>
+              <dt className="eyebrow">{t.phone}</dt>
+              <dd className="mt-2">
+                <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a>
+              </dd>
+            </div>
+          )}
+          {s.officeHours && (
+            <div>
+              <dt className="eyebrow">{t.officeHours}</dt>
+              <dd className="mt-2 whitespace-pre-line">{s.officeHours}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    </>
+  )
+}

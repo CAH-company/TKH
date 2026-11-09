@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #faf8f4;
+  --color-paper-2: #f2ede4;
+  --color-ink: #1f1b16;
+  --color-stone: #5f574e;
+  --color-line: #e2dace;
+  --color-brick: #9a3b26;
+  --color-brick-dark: #7a2d1c;
+  --color-brick-soft: #f4e6e1;
+  --font-serif: var(--font-lora), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-source-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 112.5%; /* 18px – readable for older visitors */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans leading-relaxed antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-ink;
+    text-wrap: balance;
+  }
+  a {
+    @apply text-brick underline-offset-4 decoration-1 hover:text-brick-dark;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brick);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-sm border border-brick bg-brick px-5 py-3 font-semibold text-white no-underline hover:bg-brick-dark hover:text-white;
+}
+@utility btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-sm border border-brick bg-transparent px-5 py-3 font-semibold text-brick no-underline hover:bg-brick-soft hover:text-brick-dark;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-sans text-sm font-semibold uppercase tracking-[0.14em] text-brick;
+  }
+
+  /* Rich text from the CMS */
+  .prose-cms {
+    @apply max-w-[68ch] text-[1.05rem];
+  }
+  .prose-cms > * + * {
+    @apply mt-5;
+  }
+  .prose-cms h2 {
+    @apply mt-10 text-3xl font-semibold;
+  }
+  .prose-cms h3 {
+    @apply mt-8 text-2xl font-semibold;
+  }
+  .prose-cms h4 {
+    @apply mt-6 text-xl font-semibold;
+  }
+  .prose-cms ul {
+    @apply list-disc pl-6;
+  }
+  .prose-cms ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-cms li + li {
+    @apply mt-2;
+  }
+  .prose-cms a {
+    @apply underline;
+  }
+  .prose-cms blockquote {
+    @apply border-l-4 border-brick pl-5 font-serif text-xl italic text-stone;
+  }
+  .prose-cms figcaption {
+    @apply mt-2 text-sm text-stone;
+  }
+}

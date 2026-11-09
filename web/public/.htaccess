@@ -1,0 +1,103 @@
+# Apache shared hosting. Pick ONE of _headers / .htaccess when hosting is chosen.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Legacy Joomla redirects – generated from /redirects.json by scripts/migrate (pnpm --filter migrate redirects)
+  # BEGIN REDIRECTS
+  RewriteRule ^index\.php/pl/?$ / [R=301,L]
+  RewriteRule ^index\.php/pl/kontakt/?$ /kontakt/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/biblioteka-krakowska/?$ /publikacje/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/fontes-cracovienses/?$ /publikacje/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/krakow-dawniej-i-dzis/?$ /publikacje/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/krakow-w-dziejach-narodu/?$ /publikacje/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/228-odczyt-naukowy-dra-tadeusza-perzanowskiego-3-listopada-2026-r/?$ /aktualnosci/odczyt-naukowy-dra-tadeusza-perzanowskiego-3-listopada-2026-r/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/227-odczyty-naukowe-w-listopadzie-2026-r/?$ /aktualnosci/odczyty-naukowe-w-listopadzie-2026-r/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/226-seminarium-poswiecone-profesorowi-erazmowi-kuzmie/?$ /aktualnosci/seminarium-poswiecone-profesorowi-erazmowi-kuzmie/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/225-krakow-ktorego-juz-nie-ma-bezplatny-cykl-spacerow-historycznych/?$ /aktualnosci/krakow-ktorego-juz-nie-ma-bezplatny-cykl-spacerow-historycznych/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/220-profesor-jacek-purchla-uhonorowany-godnoscia-profesora-honorowego-uniwersytetu-ekonomicznego-w-krakowie/?$ /aktualnosci/profesor-jacek-purchla-uhonorowany-godnoscia-profesora-honorowego-uniwersytetu-ekonomicznego-w-k/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/219-nietypowe-dziedzictwo-pod-patronatem-towarzystwa-2/?$ /aktualnosci/nietypowe-dziedzictwo-pod-patronatem-towarzystwa-2/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/217-sesja-naukowa-rzemioslo-w-okresie-staropolskim/?$ /aktualnosci/sesja-naukowa-rzemioslo-w-okresie-staropolskim/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/216-panorama-pod-presja-krakow-miedzy-dziedzictwem-a-zmiana/?$ /aktualnosci/panorama-pod-presja-krakow-miedzy-dziedzictwem-a-zmiana/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/215-odczyty-naukowe-w-kwietniu/?$ /aktualnosci/odczyty-naukowe-w-kwietniu/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/214-odczyty-naukowe-w-marcu-2026-r/?$ /aktualnosci/odczyty-naukowe-w-marcu-2026-r/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/213-odczyty-naukowe-w-lutym-2026/?$ /aktualnosci/odczyty-naukowe-w-lutym-2026/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/212-odczyty-naukowe-w-styczniu-2026-r/?$ /aktualnosci/odczyty-naukowe-w-styczniu-2026-r/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/211-odczyty-naukowe-w-grudniu-2026/?$ /aktualnosci/odczyty-naukowe-w-grudniu-2026/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/209-iv-edycja-konferencji-naukowo-metodycznej-jak-i-gdzie-w-nowoczesny-sposob-uczyc-o-krakowie-i-regionie-szlaki-historyczne/?$ /aktualnosci/iv-edycja-konferencji-naukowo-metodycznej-jak-i-gdzie-w-nowoczesny-sposob-uczyc-o-krakowie-i-reg/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/207-promocja-ksiazki-prof-jacka-purchli-krakow-1990-na-przelomie-epok/?$ /aktualnosci/promocja-ksiazki-prof-jacka-purchli-krakow-1990-na-przelomie-epok/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/206-ks-dariusz-ras-nowym-prezesem-towarzystwa-milosnikow-historii-i-zabytkow-krakowa/?$ /aktualnosci/ks-dariusz-ras-nowym-prezesem-towarzystwa-milosnikow-historii-i-zabytkow-krakowa/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/205-nagroda-im-klemensa-bakowskiego-za-zaslugi-na-rzecz-krakowa-2025/?$ /aktualnosci/nagroda-im-klemensa-bakowskiego-za-zaslugi-na-rzecz-krakowa-2025/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/202-nowosci-wydawnicze/?$ /aktualnosci/nowosci-wydawnicze/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/198-rusza-nowy-sezon-odczytowy-2024-2025/?$ /aktualnosci/rusza-nowy-sezon-odczytowy-2024-2025/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/197-otwieramy-zapisy-na-bezplatne-kursy-edukacyjne-dla-dzieci-i-mlodziezy/?$ /aktualnosci/otwieramy-zapisy-na-bezplatne-kursy-edukacyjne-dla-dzieci-i-mlodziezy/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/196-kadrowka/?$ /aktualnosci/kadrowka/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/194-podziel-sie-z-nami-swoja-wiedza-o-krakowie/?$ /aktualnosci/podziel-sie-z-nami-swoja-wiedza-o-krakowie/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/193-tradycyjna-dieta-miesna-lepsza-od-wegetarianskiej/?$ /aktualnosci/tradycyjna-dieta-miesna-lepsza-od-wegetarianskiej/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/192-42-konferencja-z-cyklu-krakow-w-dziejach-narodu/?$ /aktualnosci/42-konferencja-z-cyklu-krakow-w-dziejach-narodu/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/190-odczyty-naukowe-w-maju-2024/?$ /aktualnosci/odczyty-naukowe-w-maju-2024/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/189-konferencja-hold-pruski/?$ /aktualnosci/konferencja-hold-pruski/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/188-walne-zgromadzenie-czlonkow-towarzystwa-9-kwietnia-2024-r/?$ /aktualnosci/walne-zgromadzenie-czlonkow-towarzystwa-9-kwietnia-2024-r/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/187-zdalne-odczyty-w-kwietniu-2024-r/?$ /aktualnosci/zdalne-odczyty-w-kwietniu-2024-r/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/186-spotkanie-komitetu-opieki-nad-zabytkami-kultury-zydowskiej-z-przewodniczaca-zarzadu-gminy-wyznaniowej-zydowskiej-w-krakowie-oraz-z-wiceprzewodniczacym-oddzialu-krakowskiego-towarzystwa-spoleczno-kulturalnego-zydow-w-polsce/?$ /aktualnosci/spotkanie-komitetu-opieki-nad-zabytkami-kultury-zydowskiej-z-przewodniczaca-zarzadu-gminy-wyznan/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/184-energia-miasta-srodowisko-ekologia/?$ /aktualnosci/energia-miasta-srodowisko-ekologia/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/183-zaproszenie-na-promocje-ksiazki-i-spotkanie-z-lili-haber/?$ /aktualnosci/zaproszenie-na-promocje-ksiazki-i-spotkanie-z-lili-haber/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/182-zdalne-odczyty-naukowe-w-marcu-2024-r/?$ /aktualnosci/zdalne-odczyty-naukowe-w-marcu-2024-r/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/181-nie-jest-za-pozno-aby-do-nas-dolaczyc/?$ /aktualnosci/nie-jest-za-pozno-aby-do-nas-dolaczyc/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/180-cechy-krakowskie-2/?$ /aktualnosci/cechy-krakowskie-2/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/178-najnowszy-numer-newslettera/?$ /aktualnosci/najnowszy-numer-newslettera/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/177-odczyty-naukowe-w-lutym-2024-r-2/?$ /aktualnosci/odczyty-naukowe-w-lutym-2024-r-2/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/176-stanowisko-towarzystwa-w-sprawie-ocalenia-pracy-olafa-ciruta-malowidla-sciennego-umieszczonego-w-muzeum-etnograficznym-w-krakowie/?$ /aktualnosci/stanowisko-towarzystwa-w-sprawie-ocalenia-pracy-olafa-ciruta-malowidla-sciennego-umieszczonego-w/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/174-nasze-stanowisko-wobec-dewastacji-pomnika-sary-szenirer/?$ /aktualnosci/nasze-stanowisko-wobec-dewastacji-pomnika-sary-szenirer/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/172-zakonczylismy-cykl-warsztatow-kulinarnych/?$ /aktualnosci/zakonczylismy-cykl-warsztatow-kulinarnych/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/171-najnowszy-newsletter-nr-1-2023/?$ /aktualnosci/najnowszy-newsletter-nr-1-2023/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/168-profesor-jacek-purchla-przewodniczacym-miedzynarodowego-jury-europejskiej-nagrody-dziedzictwa-nagrody-europa-nostra/?$ /aktualnosci/profesor-jacek-purchla-przewodniczacym-miedzynarodowego-jury-europejskiej-nagrody-dziedzictwa-na/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/165-wysokosc-skladki-czlonkowskiej/?$ /aktualnosci/wysokosc-skladki-czlonkowskiej/ [R=301,L]
+  RewriteRule ^index\.php/pl/13-aktualnosci/164-dodatkowy-popoludniowy-dyzur/?$ /aktualnosci/dodatkowy-popoludniowy-dyzur/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/?$ /o-towarzystwie/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/historia/?$ /historia/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/statut/?$ /statut/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/wydzial/?$ /wladze/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/walne-zgromadzenie/?$ /walne-zgromadzenie/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/czlonkowie-honorowi/?$ /czlonkowie-honorowi/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/nagrody/?$ /nagrody/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/siedziba/?$ /siedziba/ [R=301,L]
+  RewriteRule ^index\.php/pl/o-nas/logo-tmhizk/?$ /logo/ [R=301,L]
+  RewriteRule ^index\.php/pl/zostan-czlonkiem/?$ /czlonkostwo/ [R=301,L]
+  RewriteRule ^index\.php/pl/komitety/?$ /komitety/ [R=301,L]
+  RewriteRule ^index\.php/pl/komitety/do-spraw-mlodziezy/?$ /komitet-do-spraw-mlodziezy/ [R=301,L]
+  RewriteRule ^index\.php/pl/komitety/opieki-nad-kopcem-jozefa-pilsudskiego/?$ /komitet-opieki-nad-kopcem-jozefa-pilsudskiego/ [R=301,L]
+  RewriteRule ^index\.php/pl/komitety/opieki-nad-zabytkami-kultury-zydowskiej/?$ /komitet-opieki-nad-zabytkami-kultury-zydowskiej/ [R=301,L]
+  RewriteRule ^index\.php/pl/odczyty/?$ /odczyty/ [R=301,L]
+  RewriteRule ^index\.php/pl/sesje-naukowe/?$ /sesje-naukowe/ [R=301,L]
+  RewriteRule ^index\.php/pl/konkursy/?$ /konkursy/ [R=301,L]
+  RewriteRule ^index\.php/pl/kursy-dla-mlodziezy/?$ /kursy-dla-mlodziezy/ [R=301,L]
+  RewriteRule ^index\.php/pl/wystawa/?$ /wystawa/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/?$ /wydawnictwo/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/rocznik-krakowski/rk-redakcja/?$ /rocznik-krakowski-redakcja/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/rocznik-krakowski/recenzenci/?$ /rocznik-krakowski-recenzenci/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/rocznik-krakowski/procedura-recenzowania/?$ /rocznik-krakowski-procedura-recenzowania/ [R=301,L]
+  RewriteRule ^index\.php/pl/wydawnictwo/rocznik-krakowski/zasady-przygotowania-tekstu/?$ /rocznik-krakowski-zasady-przygotowania-tekstu/ [R=301,L]  # END REDIRECTS
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.sanity.io; font-src 'self'; connect-src 'self'; media-src 'self' https://cdn.sanity.io; object-src 'none'; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
