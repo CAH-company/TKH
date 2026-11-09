@@ -1,0 +1,26 @@
+{
+  "name": "migrate",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "crawl": "tsx crawl.ts",
+    "import-content": "tsx import.ts",
+    "redirects": "tsx build-redirects.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/block-tools": "^3.70.0",
+    "@sanity/client": "^8.15.0",
+    "@sanity/schema": "^6.22.0",
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.9",
+    "jsdom": "^31.0.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
