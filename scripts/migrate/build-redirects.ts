@@ -55,6 +55,8 @@ async function main() {
     }
   }
   const vercel = {
+    framework: 'nextjs',
+    outputDirectory: 'out',
     trailingSlash: true,
     headers: headerBlocks,
     redirects: Object.entries(map).map(([from, to]) => ({
@@ -63,9 +65,9 @@ async function main() {
       permanent: true,
     })),
   }
-  await writeFile(new URL('web/public/vercel.json', ROOT), JSON.stringify(vercel, null, 2) + '\n')
+  await writeFile(new URL('web/vercel.json', ROOT), JSON.stringify(vercel, null, 2) + '\n')
   console.log(
-    `${Object.keys(map).length} redirects → redirects.json, web/public/.htaccess, web/public/_redirects, web/public/vercel.json`,
+    `${Object.keys(map).length} redirects → redirects.json, web/public/.htaccess, web/public/_redirects, web/vercel.json`,
   )
 }
 

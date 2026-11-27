@@ -1,4 +1,6 @@
 {
+  "framework": "nextjs",
+  "outputDirectory": "out",
   "trailingSlash": true,
   "headers": [
     {
