@@ -2,7 +2,7 @@ import { defineField, defineType } from 'sanity'
 
 export const placeCategory = defineType({
   name: 'placeCategory',
-  title: 'Kategoria miejsc',
+  title: 'Etykieta znacznika',
   type: 'document',
   fields: [
     defineField({
@@ -23,13 +23,19 @@ export const placeCategory = defineType({
     defineField({
       name: 'color',
       title: 'Kolor pinezki',
-      description: 'Kolor w formacie #rrggbb, np. #9a3b26. Domyślnie ceglasty.',
       type: 'string',
+      options: {
+        layout: 'radio',
+        list: [
+          { title: 'Ceglasty', value: '#9a3b26' },
+          { title: 'Niebieski', value: '#2f5d7c' },
+          { title: 'Zielony', value: '#5a7a3a' },
+          { title: 'Fioletowy', value: '#6b4a7c' },
+          { title: 'Złoty', value: '#a8761a' },
+          { title: 'Szary', value: '#55504a' },
+        ],
+      },
       initialValue: '#9a3b26',
-      validation: (r) =>
-        r.custom((v) =>
-          !v || /^#[0-9a-fA-F]{6}$/.test(v) ? true : 'Podaj kolor w formacie #rrggbb, np. #9a3b26',
-        ),
     }),
     defineField({
       name: 'icon',
@@ -41,7 +47,7 @@ export const placeCategory = defineType({
     defineField({
       name: 'order',
       title: 'Kolejność',
-      description: 'Mniejsza liczba = wyżej na liście filtrów.',
+      description: 'Mniejsza liczba = wyżej na liście filtrów na stronie.',
       type: 'number',
       initialValue: 100,
     }),

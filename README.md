@@ -98,12 +98,12 @@ Ważną aktualność możesz zaznaczyć jako **Przypięta na górze**.
 3. **Kolejność** – mniejsza liczba = wyżej. Opcjonalnie **Widoczny od / do**.
 4. Aby ukryć sponsora bez usuwania – odznacz **Aktywny**. Kliknij **Publish**.
 
-### Jak dodać miejsce na mapie
+### Jak dodać znacznik na mapie
 
-1. **Miejsca na mapie** → **+**. (Najpierw w **Kategorie miejsc** utwórz kategorie, np. Zabytki, Muzea, Kawiarnie.)
-2. Wpisz **Nazwę**, kliknij **Generate** przy adresie, wybierz **Kategorię**.
+1. **Mapa → Znaczniki na mapie** → **+**. (Najpierw w **Mapa → Etykiety znaczników** utwórz etykiety, np. Zabytki, Muzea, Kawiarnie, i wybierz kolor pinezki.)
+2. Wpisz **Nazwę**, kliknij **Generate** przy adresie, wybierz **Etykietę**.
 3. W polu **Lokalizacja** kliknij na mapie lub przeciągnij pinezkę (współrzędne można też wpisać ręcznie).
-4. Dodaj **Zdjęcie główne** z opisem, **Krótki opis do dymka** (max 200 znaków) i opcjonalnie pełny opis, galerię, godziny otwarcia.
+4. Dodaj **Zdjęcie główne** z opisem (opcjonalne), **Krótki opis do dymka** (max 200 znaków) i opcjonalnie pełny opis, galerię, godziny otwarcia.
 5. Kliknij **Publish**. Aby ukryć miejsce bez usuwania – odznacz **Opublikowane na stronie**.
 
 ### Mapa – uwagi dla dewelopera

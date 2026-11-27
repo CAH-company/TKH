@@ -10,7 +10,11 @@ export default defineConfig({
   title: 'TMHiZK – panel redakcyjny',
   projectId,
   dataset,
-  plugins: [structureTool({ structure }), visionTool({ defaultApiVersion: '2025-01-01' })],
+  plugins: [
+    structureTool({ structure }),
+    // Developer-only query tool: hidden from editors in the deployed Studio
+    ...(process.env.NODE_ENV === 'development' ? [visionTool({ defaultApiVersion: '2025-01-01' })] : []),
+  ],
   schema: {
     types: schemaTypes,
     // Singletons cannot be created from the "new document" menu

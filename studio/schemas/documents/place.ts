@@ -4,7 +4,7 @@ import { isNearKrakow } from '../../components/map-config'
 
 export const place = defineType({
   name: 'place',
-  title: 'Miejsce na mapie',
+  title: 'Znacznik na mapie',
   type: 'document',
   fields: [
     defineField({ name: 'name', title: 'Nazwa', type: 'string', validation: (r) => r.required() }),
@@ -18,7 +18,8 @@ export const place = defineType({
     }),
     defineField({
       name: 'category',
-      title: 'Kategoria',
+      title: 'Etykieta',
+      description: 'Rodzaj miejsca, np. Zabytki, Muzea, Kawiarnie. Decyduje o kolorze pinezki.',
       type: 'reference',
       to: [{ type: 'placeCategory' }],
       validation: (r) => r.required(),
@@ -55,8 +56,8 @@ export const place = defineType({
     defineField({
       name: 'mainImage',
       title: 'Zdjęcie główne',
+      description: 'Opcjonalne, ale zalecane – pokazuje się w dymku na mapie.',
       type: 'imageWithAlt',
-      validation: (r) => r.required(),
     }),
     defineField({
       name: 'gallery',
@@ -97,7 +98,7 @@ export const place = defineType({
     select: { title: 'name', category: 'category.title', media: 'mainImage', hidden: 'isPublished' },
     prepare: ({ title, category, media, hidden }) => ({
       title,
-      subtitle: `${category ?? 'bez kategorii'}${hidden === false ? ' · ukryte' : ''}`,
+      subtitle: `${category ?? 'bez etykiety'}${hidden === false ? ' · ukryte' : ''}`,
       media,
     }),
   },
