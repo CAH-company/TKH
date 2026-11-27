@@ -7,5 +7,8 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:30
   '',
 )
 
+/** Preview builds (no production URL set) must not be indexed by search engines. */
+export const isProduction = Boolean(process.env.NEXT_PUBLIC_SITE_URL)
+
 /** Without a project id we build from local sample data (dev / design preview). */
 export const useSampleData = !projectId

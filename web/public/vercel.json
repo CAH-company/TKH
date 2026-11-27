@@ -1,0 +1,414 @@
+{
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.sanity.io; font-src 'self'; connect-src 'self'; media-src 'self' https://cdn.sanity.io; object-src 'none'; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/_next/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.php/pl",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/kontakt",
+      "destination": "/kontakt/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/biblioteka-krakowska",
+      "destination": "/publikacje/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/fontes-cracovienses",
+      "destination": "/publikacje/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/krakow-dawniej-i-dzis",
+      "destination": "/publikacje/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/krakow-w-dziejach-narodu",
+      "destination": "/publikacje/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/228-odczyt-naukowy-dra-tadeusza-perzanowskiego-3-listopada-2026-r",
+      "destination": "/aktualnosci/odczyt-naukowy-dra-tadeusza-perzanowskiego-3-listopada-2026-r/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/227-odczyty-naukowe-w-listopadzie-2026-r",
+      "destination": "/aktualnosci/odczyty-naukowe-w-listopadzie-2026-r/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/226-seminarium-poswiecone-profesorowi-erazmowi-kuzmie",
+      "destination": "/aktualnosci/seminarium-poswiecone-profesorowi-erazmowi-kuzmie/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/225-krakow-ktorego-juz-nie-ma-bezplatny-cykl-spacerow-historycznych",
+      "destination": "/aktualnosci/krakow-ktorego-juz-nie-ma-bezplatny-cykl-spacerow-historycznych/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/220-profesor-jacek-purchla-uhonorowany-godnoscia-profesora-honorowego-uniwersytetu-ekonomicznego-w-krakowie",
+      "destination": "/aktualnosci/profesor-jacek-purchla-uhonorowany-godnoscia-profesora-honorowego-uniwersytetu-ekonomicznego-w-k/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/219-nietypowe-dziedzictwo-pod-patronatem-towarzystwa-2",
+      "destination": "/aktualnosci/nietypowe-dziedzictwo-pod-patronatem-towarzystwa-2/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/217-sesja-naukowa-rzemioslo-w-okresie-staropolskim",
+      "destination": "/aktualnosci/sesja-naukowa-rzemioslo-w-okresie-staropolskim/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/216-panorama-pod-presja-krakow-miedzy-dziedzictwem-a-zmiana",
+      "destination": "/aktualnosci/panorama-pod-presja-krakow-miedzy-dziedzictwem-a-zmiana/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/215-odczyty-naukowe-w-kwietniu",
+      "destination": "/aktualnosci/odczyty-naukowe-w-kwietniu/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/214-odczyty-naukowe-w-marcu-2026-r",
+      "destination": "/aktualnosci/odczyty-naukowe-w-marcu-2026-r/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/213-odczyty-naukowe-w-lutym-2026",
+      "destination": "/aktualnosci/odczyty-naukowe-w-lutym-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/212-odczyty-naukowe-w-styczniu-2026-r",
+      "destination": "/aktualnosci/odczyty-naukowe-w-styczniu-2026-r/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/211-odczyty-naukowe-w-grudniu-2026",
+      "destination": "/aktualnosci/odczyty-naukowe-w-grudniu-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/209-iv-edycja-konferencji-naukowo-metodycznej-jak-i-gdzie-w-nowoczesny-sposob-uczyc-o-krakowie-i-regionie-szlaki-historyczne",
+      "destination": "/aktualnosci/iv-edycja-konferencji-naukowo-metodycznej-jak-i-gdzie-w-nowoczesny-sposob-uczyc-o-krakowie-i-reg/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/207-promocja-ksiazki-prof-jacka-purchli-krakow-1990-na-przelomie-epok",
+      "destination": "/aktualnosci/promocja-ksiazki-prof-jacka-purchli-krakow-1990-na-przelomie-epok/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/206-ks-dariusz-ras-nowym-prezesem-towarzystwa-milosnikow-historii-i-zabytkow-krakowa",
+      "destination": "/aktualnosci/ks-dariusz-ras-nowym-prezesem-towarzystwa-milosnikow-historii-i-zabytkow-krakowa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/205-nagroda-im-klemensa-bakowskiego-za-zaslugi-na-rzecz-krakowa-2025",
+      "destination": "/aktualnosci/nagroda-im-klemensa-bakowskiego-za-zaslugi-na-rzecz-krakowa-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/202-nowosci-wydawnicze",
+      "destination": "/aktualnosci/nowosci-wydawnicze/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/198-rusza-nowy-sezon-odczytowy-2024-2025",
+      "destination": "/aktualnosci/rusza-nowy-sezon-odczytowy-2024-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/197-otwieramy-zapisy-na-bezplatne-kursy-edukacyjne-dla-dzieci-i-mlodziezy",
+      "destination": "/aktualnosci/otwieramy-zapisy-na-bezplatne-kursy-edukacyjne-dla-dzieci-i-mlodziezy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/196-kadrowka",
+      "destination": "/aktualnosci/kadrowka/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/194-podziel-sie-z-nami-swoja-wiedza-o-krakowie",
+      "destination": "/aktualnosci/podziel-sie-z-nami-swoja-wiedza-o-krakowie/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/193-tradycyjna-dieta-miesna-lepsza-od-wegetarianskiej",
+      "destination": "/aktualnosci/tradycyjna-dieta-miesna-lepsza-od-wegetarianskiej/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/192-42-konferencja-z-cyklu-krakow-w-dziejach-narodu",
+      "destination": "/aktualnosci/42-konferencja-z-cyklu-krakow-w-dziejach-narodu/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/190-odczyty-naukowe-w-maju-2024",
+      "destination": "/aktualnosci/odczyty-naukowe-w-maju-2024/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/189-konferencja-hold-pruski",
+      "destination": "/aktualnosci/konferencja-hold-pruski/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/188-walne-zgromadzenie-czlonkow-towarzystwa-9-kwietnia-2024-r",
+      "destination": "/aktualnosci/walne-zgromadzenie-czlonkow-towarzystwa-9-kwietnia-2024-r/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/187-zdalne-odczyty-w-kwietniu-2024-r",
+      "destination": "/aktualnosci/zdalne-odczyty-w-kwietniu-2024-r/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/186-spotkanie-komitetu-opieki-nad-zabytkami-kultury-zydowskiej-z-przewodniczaca-zarzadu-gminy-wyznaniowej-zydowskiej-w-krakowie-oraz-z-wiceprzewodniczacym-oddzialu-krakowskiego-towarzystwa-spoleczno-kulturalnego-zydow-w-polsce",
+      "destination": "/aktualnosci/spotkanie-komitetu-opieki-nad-zabytkami-kultury-zydowskiej-z-przewodniczaca-zarzadu-gminy-wyznan/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/184-energia-miasta-srodowisko-ekologia",
+      "destination": "/aktualnosci/energia-miasta-srodowisko-ekologia/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/183-zaproszenie-na-promocje-ksiazki-i-spotkanie-z-lili-haber",
+      "destination": "/aktualnosci/zaproszenie-na-promocje-ksiazki-i-spotkanie-z-lili-haber/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/182-zdalne-odczyty-naukowe-w-marcu-2024-r",
+      "destination": "/aktualnosci/zdalne-odczyty-naukowe-w-marcu-2024-r/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/181-nie-jest-za-pozno-aby-do-nas-dolaczyc",
+      "destination": "/aktualnosci/nie-jest-za-pozno-aby-do-nas-dolaczyc/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/180-cechy-krakowskie-2",
+      "destination": "/aktualnosci/cechy-krakowskie-2/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/178-najnowszy-numer-newslettera",
+      "destination": "/aktualnosci/najnowszy-numer-newslettera/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/177-odczyty-naukowe-w-lutym-2024-r-2",
+      "destination": "/aktualnosci/odczyty-naukowe-w-lutym-2024-r-2/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/176-stanowisko-towarzystwa-w-sprawie-ocalenia-pracy-olafa-ciruta-malowidla-sciennego-umieszczonego-w-muzeum-etnograficznym-w-krakowie",
+      "destination": "/aktualnosci/stanowisko-towarzystwa-w-sprawie-ocalenia-pracy-olafa-ciruta-malowidla-sciennego-umieszczonego-w/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/174-nasze-stanowisko-wobec-dewastacji-pomnika-sary-szenirer",
+      "destination": "/aktualnosci/nasze-stanowisko-wobec-dewastacji-pomnika-sary-szenirer/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/172-zakonczylismy-cykl-warsztatow-kulinarnych",
+      "destination": "/aktualnosci/zakonczylismy-cykl-warsztatow-kulinarnych/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/171-najnowszy-newsletter-nr-1-2023",
+      "destination": "/aktualnosci/najnowszy-newsletter-nr-1-2023/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/168-profesor-jacek-purchla-przewodniczacym-miedzynarodowego-jury-europejskiej-nagrody-dziedzictwa-nagrody-europa-nostra",
+      "destination": "/aktualnosci/profesor-jacek-purchla-przewodniczacym-miedzynarodowego-jury-europejskiej-nagrody-dziedzictwa-na/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/165-wysokosc-skladki-czlonkowskiej",
+      "destination": "/aktualnosci/wysokosc-skladki-czlonkowskiej/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/13-aktualnosci/164-dodatkowy-popoludniowy-dyzur",
+      "destination": "/aktualnosci/dodatkowy-popoludniowy-dyzur/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas",
+      "destination": "/o-towarzystwie/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/historia",
+      "destination": "/historia/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/statut",
+      "destination": "/statut/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/wydzial",
+      "destination": "/wladze/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/walne-zgromadzenie",
+      "destination": "/walne-zgromadzenie/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/czlonkowie-honorowi",
+      "destination": "/czlonkowie-honorowi/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/nagrody",
+      "destination": "/nagrody/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/siedziba",
+      "destination": "/siedziba/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/o-nas/logo-tmhizk",
+      "destination": "/logo/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/zostan-czlonkiem",
+      "destination": "/czlonkostwo/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/komitety",
+      "destination": "/komitety/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/komitety/do-spraw-mlodziezy",
+      "destination": "/komitet-do-spraw-mlodziezy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/komitety/opieki-nad-kopcem-jozefa-pilsudskiego",
+      "destination": "/komitet-opieki-nad-kopcem-jozefa-pilsudskiego/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/komitety/opieki-nad-zabytkami-kultury-zydowskiej",
+      "destination": "/komitet-opieki-nad-zabytkami-kultury-zydowskiej/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/odczyty",
+      "destination": "/odczyty/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/sesje-naukowe",
+      "destination": "/sesje-naukowe/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/konkursy",
+      "destination": "/konkursy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/kursy-dla-mlodziezy",
+      "destination": "/kursy-dla-mlodziezy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wystawa",
+      "destination": "/wystawa/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo",
+      "destination": "/wydawnictwo/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/rocznik-krakowski/rk-redakcja",
+      "destination": "/rocznik-krakowski-redakcja/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/rocznik-krakowski/recenzenci",
+      "destination": "/rocznik-krakowski-recenzenci/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/rocznik-krakowski/procedura-recenzowania",
+      "destination": "/rocznik-krakowski-procedura-recenzowania/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/rocznik-krakowski/zasady-przygotowania-tekstu",
+      "destination": "/rocznik-krakowski-zasady-przygotowania-tekstu/",
+      "permanent": true
+    }
+  ]
+}
