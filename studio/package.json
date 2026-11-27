@@ -11,7 +11,11 @@
     "typegen": "sanity schema extract --path=./schema.json && sanity typegen generate"
   },
   "dependencies": {
+    "@protomaps/basemaps": "^5.7.2",
+    "@sanity/ui": "^4.4.13",
     "@sanity/vision": "^6.22.0",
+    "maplibre-gl": "^5.24.1",
+    "pmtiles": "^4.5.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "sanity": "^6.22.0",

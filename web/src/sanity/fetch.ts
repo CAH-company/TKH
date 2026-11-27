@@ -5,6 +5,9 @@ import * as q from './queries'
 import * as sample from './sample'
 import type {
   MenuPage,
+  Place,
+  PlaceCategory,
+  PlaceListItem,
   Page,
   Post,
   PostListItem,
@@ -52,3 +55,13 @@ export const getPage = (slug: string) =>
     { slug },
     sample.samplePages.find((p) => p.slug === slug) ?? null,
   )
+
+export const getPlaces = () => fetchOr<PlaceListItem[]>(q.placesQuery, {}, sample.samplePlaces)
+export const getPlace = (slug: string) =>
+  fetchOr<Place | null>(
+    q.placeQuery,
+    { slug },
+    sample.samplePlaces.find((p) => p.slug === slug) ?? null,
+  )
+export const getPlaceCategories = () =>
+  fetchOr<PlaceCategory[]>(q.placeCategoriesQuery, {}, sample.samplePlaceCategories)

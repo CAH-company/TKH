@@ -9,6 +9,8 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem('sponsor').title('Sponsorzy i partnerzy'),
       S.documentTypeListItem('publication').title('Publikacje'),
+      S.documentTypeListItem('place').title('Miejsca na mapie'),
+      S.documentTypeListItem('placeCategory').title('Kategorie miejsc'),
       S.documentTypeListItem('event').title('Wydarzenia'),
       S.documentTypeListItem('page').title('Strony'),
       S.divider(),

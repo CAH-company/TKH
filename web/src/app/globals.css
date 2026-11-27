@@ -97,3 +97,60 @@
     @apply mt-2 text-sm text-stone;
   }
 }
+
+/* Map popups (MapLibre) – match the site palette */
+.maplibregl-popup-content {
+  padding: 0;
+  border-radius: 2px;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+  box-shadow: 0 6px 24px rgb(31 27 22 / 0.25);
+}
+.maplibregl-popup-close-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.5rem;
+  color: var(--color-ink);
+  background: rgb(255 255 255 / 0.9);
+  border-radius: 0 2px 0 2px;
+}
+.map-popup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+.map-popup > p,
+.map-popup > a {
+  margin: 0.75rem 1rem 0;
+}
+.map-popup > :last-child {
+  margin-bottom: 1rem;
+}
+.map-popup-cat {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.map-popup-title {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.map-popup-text {
+  color: var(--color-stone);
+}
+.map-popup-btn {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  color: #fff !important;
+}
+.maplibregl-ctrl button:focus-visible,
+.maplibregl-popup-close-button:focus-visible {
+  outline: 3px solid var(--color-brick);
+  outline-offset: 2px;
+}

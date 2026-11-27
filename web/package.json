@@ -11,9 +11,12 @@
   },
   "dependencies": {
     "@portabletext/react": "^8.0.1",
+    "@protomaps/basemaps": "^5.7.2",
     "@sanity/image-url": "^2.1.1",
+    "maplibre-gl": "^5.24.1",
     "next": "16.4.5",
     "next-sanity": "^13.4.0",
+    "pmtiles": "^4.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1"

@@ -10,6 +10,7 @@ export function Header({ settings, menuPages }: { settings: SiteSettings; menuPa
     ...menuPages.map((p) => ({ href: `/${p.slug}/`, label: p.title })),
     { href: '/aktualnosci/', label: t.news },
     { href: '/publikacje/', label: t.publications },
+    { href: '/mapa/', label: t.mapPage },
     { href: '/sponsorzy/', label: 'Sponsorzy' },
     { href: '/kontakt/', label: t.contact },
   ]

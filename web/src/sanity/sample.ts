@@ -2,7 +2,16 @@
  * Sample data used ONLY when NEXT_PUBLIC_SANITY_PROJECT_ID is not set
  * (local dev / design preview). Deliberately generic placeholders – no invented facts.
  */
-import type { MenuPage, Page, Post, Publication, SiteSettings, Sponsor } from '@/lib/types'
+import type {
+  MenuPage,
+  Page,
+  Place,
+  PlaceCategory,
+  Post,
+  Publication,
+  SiteSettings,
+  Sponsor,
+} from '@/lib/types'
 
 const para = (text: string, style = 'normal') => ({
   _type: 'block',
@@ -90,3 +99,45 @@ export const samplePages: Page[] = sampleMenuPages.map((p, i) => ({
   ...p,
   body: [para(lorem), para(lorem)] as Page['body'],
 }))
+
+export const samplePlaceCategories: PlaceCategory[] = [
+  { _id: 'pc-zabytek', title: 'Zabytki', slug: 'zabytek', color: '#9a3b26' },
+  { _id: 'pc-muzeum', title: 'Muzea', slug: 'muzeum', color: '#2f5d7c' },
+  { _id: 'pc-kawiarnia', title: 'Kawiarnie', slug: 'kawiarnia', color: '#5a7a3a' },
+]
+
+const cat = (slug: string) => {
+  const c = samplePlaceCategories.find((x) => x.slug === slug)!
+  return { title: c.title, slug: c.slug, color: c.color }
+}
+
+const samplePlace = (
+  slug: string,
+  name: string,
+  category: string,
+  lat: number,
+  lng: number,
+  isFeatured = false,
+): Place => ({
+  _id: `sample-place-${slug}`,
+  name: `${name} (przykład)`,
+  slug,
+  location: { lat, lng },
+  category: cat(category),
+  address: 'TODO: adres',
+  teaser: 'TODO: przykładowe miejsce – krótki opis do dymka na mapie (max ~200 znaków).',
+  openingHours: 'TODO: godziny otwarcia',
+  isFeatured,
+  body: [para(lorem)] as Place['body'],
+})
+
+/** Sample places: real coordinates, placeholder descriptions (no invented facts). */
+export const samplePlaces: Place[] = [
+  samplePlace('sukiennice', 'Sukiennice', 'zabytek', 50.0617, 19.9373, true),
+  samplePlace('wawel', 'Wzgórze Wawelskie', 'zabytek', 50.054, 19.9354, true),
+  samplePlace('kosciol-mariacki', 'Kościół Mariacki', 'zabytek', 50.0617, 19.9391),
+  samplePlace('kopiec-kosciuszki', 'Kopiec Kościuszki', 'zabytek', 50.0551, 19.8932),
+  samplePlace('muzeum-czartoryskich', 'Muzeum Czartoryskich', 'muzeum', 50.0657, 19.9415),
+  samplePlace('fabryka-schindlera', 'Fabryka Schindlera', 'muzeum', 50.0476, 19.9625),
+  samplePlace('kawiarnia-kazimierz', 'Kawiarnia na Kazimierzu', 'kawiarnia', 50.0514, 19.9446),
+]

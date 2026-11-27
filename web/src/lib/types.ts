@@ -76,3 +76,31 @@ export type SiteSettings = {
   footerText?: string
   seo?: Seo
 }
+
+export type PlaceCategory = {
+  _id: string
+  title: string
+  slug: string
+  color?: string
+  icon?: string
+}
+
+export type PlaceListItem = {
+  _id: string
+  name: string
+  slug: string
+  address?: string
+  teaser?: string
+  location: { lat: number; lng: number }
+  category: { title: string; slug: string; color?: string }
+  mainImage?: SanityImage
+  isFeatured?: boolean
+}
+
+export type Place = PlaceListItem & {
+  body?: Body
+  gallery?: SanityImage[]
+  openingHours?: string
+  website?: string
+  phone?: string
+}

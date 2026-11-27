@@ -43,3 +43,23 @@ export const pagesQuery = defineQuery(
 export const pageQuery = defineQuery(
   `*[_type == "page" && slug.current == $slug][0]{ _id, title, "slug": slug.current, ${body}, seo }`,
 )
+
+const placeCategory = `category->{ title, "slug": slug.current, color }`
+const placeFields = `_id, name, "slug": slug.current, address, teaser, isFeatured,
+  "location": { "lat": location.lat, "lng": location.lng }, ${placeCategory}, mainImage${image}`
+const placeFilter = `_type == "place" && isPublished != false && defined(slug.current)
+  && defined(location.lat) && defined(location.lng) && defined(category)`
+
+export const placesQuery = defineQuery(
+  `*[${placeFilter}] | order(isFeatured desc, name asc){ ${placeFields} }`,
+)
+
+export const placeQuery = defineQuery(
+  `*[${placeFilter} && slug.current == $slug][0]{ ${placeFields}, openingHours, website, phone,
+    ${body}, "gallery": gallery[]${image} }`,
+)
+
+export const placeCategoriesQuery = defineQuery(
+  `*[_type == "placeCategory" && defined(slug.current)] | order(order asc, title asc){
+    _id, title, "slug": slug.current, color, icon }`,
+)

@@ -97,3 +97,17 @@ Ważną aktualność możesz zaznaczyć jako **Przypięta na górze**.
 2. Nazwa, logo (z opisem), adres strony, **Poziom** (Mecenas / Partner / Sponsor / Patronat).
 3. **Kolejność** – mniejsza liczba = wyżej. Opcjonalnie **Widoczny od / do**.
 4. Aby ukryć sponsora bez usuwania – odznacz **Aktywny**. Kliknij **Publish**.
+
+### Jak dodać miejsce na mapie
+
+1. **Miejsca na mapie** → **+**. (Najpierw w **Kategorie miejsc** utwórz kategorie, np. Zabytki, Muzea, Kawiarnie.)
+2. Wpisz **Nazwę**, kliknij **Generate** przy adresie, wybierz **Kategorię**.
+3. W polu **Lokalizacja** kliknij na mapie lub przeciągnij pinezkę (współrzędne można też wpisać ręcznie).
+4. Dodaj **Zdjęcie główne** z opisem, **Krótki opis do dymka** (max 200 znaków) i opcjonalnie pełny opis, galerię, godziny otwarcia.
+5. Kliknij **Publish**. Aby ukryć miejsce bez usuwania – odznacz **Opublikowane na stronie**.
+
+### Mapa – uwagi dla dewelopera
+
+- Mapa działa bez zewnętrznych usług: MapLibre + własny plik `web/public/map/krakow.pmtiles` (~35 MB), fonty i sprite'y w `web/public/map/`.
+- Hosting musi obsługiwać żądania `Range` dla `/map/*` i wysyłać nagłówki CORS (skonfigurowane w `vercel.json`, `_headers`, `.htaccess`).
+- Studio ładuje podkład z publicznej strony: ustaw `SANITY_STUDIO_MAP_ORIGIN` (np. `https://www.tmhzk.krakow.pl`).

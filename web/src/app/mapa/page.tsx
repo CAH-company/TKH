@@ -1,0 +1,28 @@
+import type { Metadata } from 'next'
+import { getPlaceCategories, getPlaces } from '@/sanity/fetch'
+import { PageHeader } from '@/components/PageHeader'
+import { MapExplorer } from '@/components/map/MapExplorer'
+import { buildMetadata } from '@/lib/seo'
+import { pinColor, toMapPlace } from '@/lib/places'
+import { t } from '@/lib/dict'
+
+export const metadata: Metadata = buildMetadata({
+  title: t.mapPage,
+  description: t.mapLead,
+  path: '/mapa/',
+})
+
+export default async function MapPage() {
+  const [places, categories] = await Promise.all([getPlaces(), getPlaceCategories()])
+  const mapPlaces = places.map(toMapPlace)
+  // Only categories that actually have places.
+  const used = categories
+    .filter((c) => mapPlaces.some((p) => p.categorySlug === c.slug))
+    .map((c) => ({ slug: c.slug, title: c.title, color: pinColor(c.color) }))
+  return (
+    <>
+      <PageHeader title={t.mapPage} lead={t.mapLead} />
+      <MapExplorer places={mapPlaces} categories={used} />
+    </>
+  )
+}
