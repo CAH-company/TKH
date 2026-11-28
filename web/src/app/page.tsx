@@ -3,6 +3,7 @@ import { getPage, getPosts, getPublications, getSettings, getSponsors } from '@/
 import { PostCard } from '@/components/PostCard'
 import { PublicationCard } from '@/components/PublicationCard'
 import { SanityImg } from '@/components/SanityImg'
+import { SocialIcon } from '@/components/SocialIcon'
 import { SponsorLogo } from '@/components/SponsorLogo'
 import { t } from '@/lib/dict'
 import type { SponsorTier } from '@/lib/types'
@@ -71,12 +72,12 @@ export default async function HomePage() {
             </p>
           </div>
           {readings?.heroImage?.asset && (
-            <Link href="/odczyty/" className="block">
+            <Link href="/odczyty/" className="block justify-self-center md:justify-self-end">
               <SanityImg
                 image={readings.heroImage}
-                width={900}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="h-auto w-full rounded-sm border border-line"
+                width={640}
+                sizes="(min-width: 768px) 24rem, 80vw"
+                className="h-auto max-h-[28rem] w-auto max-w-full rounded-sm border border-line"
               />
             </Link>
           )}
@@ -166,12 +167,14 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {youtube && (
               <a href={youtube.url} target="_blank" rel="noopener noreferrer" className="btn">
+                <SocialIcon label="youtube" className="h-5 w-5" />
                 {t.youtube}
                 <span className="sr-only"> {t.opensInNewTab}</span>
               </a>
             )}
             {instagram && (
               <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="btn">
+                <SocialIcon label="instagram" className="h-5 w-5" />
                 {t.instagram}
                 <span className="sr-only"> {t.opensInNewTab}</span>
               </a>

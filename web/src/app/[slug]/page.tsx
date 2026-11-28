@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { RichText } from '@/components/RichText'
 import { SanityImg } from '@/components/SanityImg'
 import { CHILD_PAGES, RESERVED_SLUGS } from '@/lib/nav'
+import { t } from '@/lib/dict'
 import { atLeastOne, PLACEHOLDER } from '@/lib/news'
 import { buildMetadata } from '@/lib/seo'
 
@@ -36,13 +37,23 @@ export default async function CmsPage({ params }: Props) {
       <PageHeader title={page.title} />
       <div className="container-page py-14">
         {page.heroImage?.asset && (
-          <SanityImg
-            image={page.heroImage}
-            width={1400}
-            sizes="(min-width: 1152px) 1100px, 100vw"
-            className="mb-12 h-auto w-full max-w-4xl rounded-sm border border-line"
-            priority
-          />
+          <a
+            href={page.heroImage.asset.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-12 block w-fit"
+          >
+            <SanityImg
+              image={page.heroImage}
+              width={800}
+              sizes="(min-width: 640px) 26rem, 90vw"
+              className="h-auto max-h-[30rem] w-auto max-w-full rounded-sm border border-line"
+              priority
+            />
+            <span className="sr-only">
+              {page.heroImage.alt} {t.opensInNewTab}
+            </span>
+          </a>
         )}
         <RichText value={page.body} />
         {CHILD_PAGES[page.slug]?.length ? (

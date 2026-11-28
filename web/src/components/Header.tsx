@@ -19,11 +19,15 @@ export function Header({ settings }: { settings: SiteSettings }) {
             priority
             className="h-14 w-auto shrink-0"
           />
-          <span className="leading-tight">
-            <span className="block font-serif text-lg font-semibold sm:text-xl">
-              {settings.shortName ?? settings.name}
+          <span className="max-w-[15rem] leading-tight sm:max-w-md">
+            <span className="block font-serif text-[0.95rem] font-semibold uppercase tracking-wide sm:text-lg lg:text-xl">
+              {settings.name}
             </span>
-            <span className="hidden max-w-sm text-sm text-stone sm:block">{settings.name}</span>
+            {settings.shortName && (
+              <span className="mt-0.5 block text-sm font-semibold tracking-[0.18em] text-stone/70">
+                {settings.shortName}
+              </span>
+            )}
           </span>
         </Link>
         <Link href="/czlonkostwo/" className="btn hidden lg:inline-flex">

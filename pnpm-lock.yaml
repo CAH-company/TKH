@@ -209,6 +209,9 @@ importers:
       '@protomaps/basemaps':
         specifier: ^5.7.2
         version: 5.7.2
+      '@sanity/icons':
+        specifier: ^5.4.0
+        version: 5.4.0(react@19.3.0)
       '@sanity/ui':
         specifier: ^4.4.13
         version: 4.4.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
@@ -270,6 +273,9 @@ importers:
       react-dom:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
+      react-icons:
+        specifier: ^5.7.0
+        version: 5.7.0(react@19.3.0)
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
@@ -2421,12 +2427,6 @@ packages:
   '@sanity/groq-condition-describe@0.5.2':
     resolution: {integrity: sha512-HbP+UytB9gbScX5JuCM5mJNIZ093p3eeuDojqbf5KIunBaAqi0AuamsU5bjfNa/roE92xAJ9HDLbS5Vc93aPWA==}
     engines: {node: '>=20'}
-
-  '@sanity/icons@5.3.0':
-    resolution: {integrity: sha512-8zPOrlK1TgCEj4c60jJ/Lljlro6S8DRfotiPaW1uTXwOjLWk2TSyqBdUaWCVDgWuHgw4jhijg2pBf7o23KFNMA==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
-    peerDependencies:
-      react: ^18 || ^19
 
   '@sanity/icons@5.4.0':
     resolution: {integrity: sha512-yoLkmg+VT3ZLByf2mMYo8itpSKvmlGyBbViaXKa1HtrA2ebFHJkAKur1I16TYm5mY0glya0BxI+Ndc+gEjYtvg==}
@@ -5616,6 +5616,11 @@ packages:
       typescript:
         optional: true
 
+  react-icons@5.7.0:
+    resolution: {integrity: sha512-LBLy340Rzqy6+/yVhZKT3B/QpP1BZaesGqasf09HPOBzRarcDIFH0WwXlXQfE7q7ipxK4MSiC5DIBWURCny6fw==}
+    peerDependencies:
+      react: '*'
+
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
@@ -8617,7 +8622,7 @@ snapshots:
   '@sanity/access-ui@6.22.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))':
     dependencies:
       '@sanity/client': 8.15.0
-      '@sanity/icons': 5.3.0(react@19.3.0)
+      '@sanity/icons': 5.4.0(react@19.3.0)
       '@sanity/ui': 4.4.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
       react: 19.3.0
       react-rx: 7.1.0(react@19.3.0)(rxjs@7.8.2)
@@ -8949,10 +8954,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@sanity/icons@5.3.0(react@19.3.0)':
-    dependencies:
-      react: 19.3.0
-
   '@sanity/icons@5.4.0(react@19.3.0)':
     dependencies:
       react: 19.3.0
@@ -9250,7 +9251,7 @@ snapshots:
   '@sanity/ui@5.0.0-alpha.19(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@sanity-labs/design-tokens': 0.0.2-alpha.9
-      '@sanity/icons': 5.3.0(react@19.3.0)
+      '@sanity/icons': 5.4.0(react@19.3.0)
       clsx: 2.1.1
       comment-json: 5.0.0
       dialog-closedby-polyfill: 1.4.0
@@ -9309,7 +9310,7 @@ snapshots:
       '@sanity-labs/groq-wasm': 1.1.1
       '@sanity/client': 8.15.0
       '@sanity/color': 3.0.9
-      '@sanity/icons': 5.3.0(react@19.3.0)
+      '@sanity/icons': 5.4.0(react@19.3.0)
       '@sanity/lezer-groq': 1.0.4
       '@sanity/schema': 6.22.0(@types/react@19.3.0)
       '@sanity/ui': 4.4.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
@@ -9368,7 +9369,7 @@ snapshots:
   '@sanity/visual-editing@6.2.0(@sanity/client@8.15.0)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13(supports-color@8.1.1))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@5.9.3)':
     dependencies:
       '@sanity/comlink': 4.0.3
-      '@sanity/icons': 5.3.0(react@19.3.0)
+      '@sanity/icons': 5.4.0(react@19.3.0)
       '@sanity/mutate': 0.18.2(xstate@5.33.4)
       '@sanity/presentation-comlink': 2.2.3(@sanity/types@6.22.0(@types/react@19.3.0))
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.15.0)
@@ -12525,6 +12526,10 @@ snapshots:
       react-dom: 19.3.0(react@19.3.0)
       typescript: 5.9.3
 
+  react-icons@5.7.0(react@19.3.0):
+    dependencies:
+      react: 19.3.0
+
   react-is@16.13.1: {}
 
   react-is@19.3.1: {}
@@ -12772,7 +12777,7 @@ snapshots:
       '@sanity/diff-patch': 7.0.0
       '@sanity/eventsource': 5.0.4
       '@sanity/generate-help-url': 4.0.0
-      '@sanity/icons': 5.3.0(react@19.3.0)
+      '@sanity/icons': 5.4.0(react@19.3.0)
       '@sanity/id-utils': 1.1.0
       '@sanity/image-url': 2.1.1
       '@sanity/logos': 2.2.6(react@19.3.0)

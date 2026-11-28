@@ -1,3 +1,13 @@
+import {
+  BookIcon,
+  CalendarIcon,
+  DocumentTextIcon,
+  ImagesIcon,
+  PinIcon,
+  StarIcon,
+  TagIcon,
+  UsersIcon,
+} from '@sanity/icons'
 import type { StructureResolver } from 'sanity/structure'
 
 /**
@@ -11,7 +21,7 @@ export const structure: StructureResolver = (S) =>
     .items([
       S.listItem()
         .title('Aktualności')
-        .icon(() => '📰')
+        .icon(DocumentTextIcon)
         .child(
           S.documentTypeList('post')
             .title('Aktualności')
@@ -19,7 +29,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title('Odczyty wtorkowe (grafika z harmonogramem)')
-        .icon(() => '🗓️')
+        .icon(CalendarIcon)
         .child(
           S.documentList()
             .title('Odczyty wtorkowe')
@@ -28,7 +38,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title('Konkursy')
-        .icon(() => '🏆')
+        .icon(StarIcon)
         .child(
           S.documentTypeList('contest')
             .title('Konkursy')
@@ -36,7 +46,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title('Galeria')
-        .icon(() => '🖼️')
+        .icon(ImagesIcon)
         .child(
           S.documentTypeList('galleryImage')
             .title('Galeria')
@@ -44,7 +54,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title('Partnerzy')
-        .icon(() => '🤝')
+        .icon(UsersIcon)
         .child(
           S.documentTypeList('sponsor')
             .title('Partnerzy')
@@ -55,7 +65,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title('Wydawnictwo')
-        .icon(() => '📚')
+        .icon(BookIcon)
         .child(
           S.documentTypeList('publication')
             .title('Wydawnictwo')
@@ -63,14 +73,14 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title('Mapa')
-        .icon(() => '📍')
+        .icon(PinIcon)
         .child(
           S.list()
             .title('Mapa')
             .items([
               S.listItem()
                 .title('Znaczniki na mapie')
-                .icon(() => '📍')
+                .icon(PinIcon)
                 .child(
                   S.documentTypeList('place')
                     .title('Znaczniki na mapie')
@@ -78,7 +88,7 @@ export const structure: StructureResolver = (S) =>
                 ),
               S.listItem()
                 .title('Etykiety znaczników')
-                .icon(() => '🏷️')
+                .icon(TagIcon)
                 .child(
                   S.documentTypeList('placeCategory')
                     .title('Etykiety znaczników')

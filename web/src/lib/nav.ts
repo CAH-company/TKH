@@ -15,7 +15,7 @@ export const NAV: NavEntry[] = [
       { href: '/o-towarzystwie/', label: t.about },
       { href: '/historia/', label: 'Historia' },
       { href: '/statut/', label: 'Statut' },
-      { href: '/wladze/', label: 'Władze' },
+      { href: '/wladze/', label: 'Wydział' },
       { href: '/walne-zgromadzenie/', label: 'Walne Zgromadzenie' },
       { href: '/czlonkowie-honorowi/', label: 'Członkowie honorowi' },
       { href: '/nagrody/', label: 'Nagrody' },

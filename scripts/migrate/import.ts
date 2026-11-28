@@ -1,6 +1,6 @@
 /**
  * Step 2: import .cache/crawl.json into Sanity (idempotent – deterministic _ids, createOrReplace).
- *   pnpm --filter migrate import-content [--dry-run]
+ *   pnpm --filter migrate import-content [--dry-run] [--only=slug1,slug2]
  * Token: Sanity → API → Tokens → "Editor". Keep it in .env.local only. Delete it after migration.
  */
 import { config } from 'dotenv'
@@ -14,6 +14,8 @@ import type { CrawledItem } from './crawl'
 
 config({ path: ['../../.env.local', '.env.local'] })
 const dryRun = process.argv.includes('--dry-run')
+const onlyArg = process.argv.find((a) => a.startsWith('--only='))
+const only = onlyArg ? new Set(onlyArg.slice(7).split(',')) : null
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 const token = process.env.SANITY_WRITE_TOKEN
@@ -85,6 +87,8 @@ function clean(html: string) {
   return doc.body.innerHTML
 }
 
+let currentTitle = ''
+
 type Pending = { images: Map<string, string>; files: Map<string, string> }
 
 function toBlocks(html: string, pending: Pending) {
@@ -109,18 +113,18 @@ function toBlocks(html: string, pending: Pending) {
         },
       },
       {
-        deserialize(el) {
+        deserialize(el, _next, block) {
           if ((el as Element).tagName?.toLowerCase() !== 'img') return undefined
           const img = el as HTMLImageElement
           const src = img.getAttribute('src')
           if (!src) return undefined
           const url = abs(src)
           pending.images.set(url, '')
-          return {
+          return block({
             _type: 'imageWithAlt',
             _tmpUrl: url,
-            alt: img.getAttribute('alt') || 'TODO: opis obrazu',
-          } as never
+            alt: img.getAttribute('alt') || `Zdjęcie: ${currentTitle}`,
+          } as never)
         },
       },
     ],
@@ -186,6 +190,8 @@ async function main() {
   const usedSlugs = new Set<string>()
   const tx = client.transaction()
   for (const item of items) {
+    if (only && !only.has(item.newSlug ?? '')) continue
+    currentTitle = item.title
     const pending: Pending = { images: new Map(), files: new Map() }
     const body = await resolveAssets(
       toBlocks(item.html, pending) as unknown as Record<string, unknown>[],

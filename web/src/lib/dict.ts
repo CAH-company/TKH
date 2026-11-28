@@ -54,6 +54,7 @@ export const t = {
   opensInNewTab: '(otwiera się w nowej karcie)',
   mapPage: 'Mapa',
   mapLead: 'Ciekawe miejsca w Krakowie: zabytki, muzea, kawiarnie i nie tylko.',
+  mapInPrep: 'Mapa jest w przygotowaniu. Poniżej pierwsze miejsca, kolejne będziemy dodawać.',
   place: 'Miejsce',
   places: 'Miejsca',
   placesList: 'Lista miejsc',

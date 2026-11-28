@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
+import { LuChevronDown } from 'react-icons/lu'
 import { isGroup, type NavEntry, type NavGroup } from '@/lib/nav'
 import { t } from '@/lib/dict'
 
@@ -46,9 +47,7 @@ function Group({ group, pathname }: { group: NavGroup; pathname: string }) {
         className={`${linkCls} inline-flex items-center gap-1.5 ${active ? 'text-brick' : ''}`}
       >
         {group.label}
-        <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" className="mt-0.5">
-          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        </svg>
+        <LuChevronDown aria-hidden className="mt-0.5 h-4 w-4" />
       </button>
       <ul
         id={id}

@@ -88,7 +88,7 @@ async function main() {
     },
     heritageHub: {
       title: 'Europa Nostra Heritage Hub w Krakowie',
-      text: 'Towarzystwo jest siedzibą Europa Nostra Heritage Hub w Krakowie.',
+      text: 'Europa Nostra Heritage Hub for Central and Eastern Europe jest prowadzony przez Towarzystwo Miłośników Historii i Zabytków Krakowa',
       url: 'https://heritagehubkrakow.org/',
       logo: await logo('/images/EN-Krakow-Hub_Logo-general-red.png', 'Europa Nostra Heritage Hub w Krakowie'),
     },

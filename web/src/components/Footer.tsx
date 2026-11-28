@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { SiteSettings } from '@/lib/types'
 import { t } from '@/lib/dict'
+import { SocialIcon } from './SocialIcon'
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
@@ -55,7 +56,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             </li>
             {settings.social?.map((s) => (
               <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2"
+                >
+                  <SocialIcon label={s.label} className="h-4 w-4" />
                   {s.label}
                   <span className="sr-only"> {t.opensInNewTab}</span>
                 </a>

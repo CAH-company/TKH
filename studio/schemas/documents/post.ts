@@ -62,7 +62,7 @@ export const post = defineType({
   preview: {
     select: { title: 'title', date: 'publishedAt', media: 'mainImage', pinned: 'isPinned' },
     prepare: ({ title, date, media, pinned }) => ({
-      title: `${pinned ? '📌 ' : ''}${title ?? ''}`,
+      title: `${pinned ? '[Przypięte] ' : ''}${title ?? ''}`,
       subtitle: date ? new Date(date).toLocaleDateString('pl-PL') : 'brak daty',
       media,
     }),

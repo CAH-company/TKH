@@ -1,5 +1,6 @@
 import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import type { Body, SanityImage } from '@/lib/types'
+import { LuFileText } from 'react-icons/lu'
 import { SanityImg } from './SanityImg'
 import { t } from '@/lib/dict'
 
@@ -58,7 +59,8 @@ const components: PortableTextComponents = {
       value.url ? (
         <p>
           <a href={value.url} className="btn-ghost" download>
-            📄 {value.title ?? t.downloadPdf}
+            <LuFileText aria-hidden className="h-5 w-5" />
+            {value.title ?? t.downloadPdf}
           </a>
         </p>
       ) : null,
