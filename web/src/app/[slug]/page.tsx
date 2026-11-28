@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPage, getPageSlugs } from '@/sanity/fetch'
 import { PageHeader } from '@/components/PageHeader'
 import { RichText } from '@/components/RichText'
+import { SanityImg } from '@/components/SanityImg'
+import { CHILD_PAGES, RESERVED_SLUGS } from '@/lib/nav'
 import { atLeastOne, PLACEHOLDER } from '@/lib/news'
 import { buildMetadata } from '@/lib/seo'
 
@@ -10,7 +13,9 @@ export const dynamicParams = false
 
 export async function generateStaticParams() {
   return atLeastOne(
-    (await getPageSlugs()).map((p) => ({ slug: p.slug })),
+    (await getPageSlugs())
+      .filter((p) => !RESERVED_SLUGS.has(p.slug)) // dedicated routes exist for these
+      .map((p) => ({ slug: p.slug })),
     { slug: PLACEHOLDER },
   )
 }
@@ -30,7 +35,25 @@ export default async function CmsPage({ params }: Props) {
     <>
       <PageHeader title={page.title} />
       <div className="container-page py-14">
+        {page.heroImage?.asset && (
+          <SanityImg
+            image={page.heroImage}
+            width={1400}
+            sizes="(min-width: 1152px) 1100px, 100vw"
+            className="mb-12 h-auto w-full max-w-4xl rounded-sm border border-line"
+            priority
+          />
+        )}
         <RichText value={page.body} />
+        {CHILD_PAGES[page.slug]?.length ? (
+          <ul className="mt-10 space-y-3 text-lg font-semibold">
+            {CHILD_PAGES[page.slug].map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label} →</Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </>
   )

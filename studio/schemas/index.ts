@@ -1,7 +1,10 @@
 import { blockContent } from './objects/blockContent'
 import { imageWithAlt } from './objects/imageWithAlt'
 import { seo } from './objects/seo'
+import { simpleTable } from './objects/simpleTable'
 import { category } from './documents/category'
+import { contest } from './documents/contest'
+import { galleryImage } from './documents/galleryImage'
 import { page } from './documents/page'
 import { place } from './documents/place'
 import { placeCategory } from './documents/placeCategory'
@@ -13,6 +16,7 @@ import { sponsor } from './documents/sponsor'
 export const schemaTypes = [
   imageWithAlt,
   seo,
+  simpleTable,
   blockContent,
   post,
   category,
@@ -21,6 +25,8 @@ export const schemaTypes = [
   publication,
   place,
   placeCategory,
+  contest,
+  galleryImage,
   siteSettings,
 ]
 

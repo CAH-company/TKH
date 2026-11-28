@@ -34,11 +34,14 @@ Zmienne `web/` dla Next.js czytane są z `web/.env.local` (skopiuj tam część 
 
 ### Publikacja → przebudowa strony
 
-`.github/workflows/build-deploy.yml` buduje stronę na push do `main` oraz na `repository_dispatch` (`sanity-publish`).
+Strona jest statyczna, więc po każdej publikacji w Sanity trzeba ją przebudować. Działa to tak:
 
-- GitHub → Settings → Variables: `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SITE_URL`.
-- Sanity → API → Webhooks: URL `https://api.github.com/repos/<owner>/<repo>/dispatches`, metoda POST, filtr `_type in ["post","sponsor","page","publication","event","siteSettings","category"]`, body `{"event_type":"sanity-publish"}`, nagłówki `Authorization: Bearer <fine-grained PAT z uprawnieniem Contents: write tylko do tego repo>`, `Accept: application/vnd.github+json`.
-- **TODO:** krok deploy – do uzupełnienia po wyborze hostingu (przykłady w pliku workflow).
+`Publish w Sanity → webhook „Vercel rebuild” → Vercel Deploy Hook „sanity-publish” → build z gałęzi main → strona zaktualizowana (ok. 1 min)`
+
+- **Sanity webhook** (sanity.io/manage → API → Webhooks): dataset `production`, zdarzenia create/update/delete, filtr `_type in ["post","sponsor","page","publication","siteSettings","category","place","placeCategory"]`. Dodając nowy typ treści widoczny na stronie, dopisz go do filtra.
+- **Vercel Deploy Hook** (projekt → Settings → Git → Deploy Hooks): URL jest tajny – trzymaj go tylko w webhooku Sanity, nie w repo.
+- Push do `main` także wywołuje build na Vercelu.
+- `.github/workflows/build-deploy.yml` działa tylko jako kontrola (lint, typecheck, build); wdrożenia robi Vercel.
 
 Sponsorzy z datami ważności: filtr liczony **na dzień builda**. Jeśli ważność ma się zmieniać bez publikacji, dodaj do workflow `schedule: - cron: '0 3 * * *'`.
 

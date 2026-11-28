@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Lora, Source_Sans_3 } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
-import { getMenuPages, getSettings } from '@/sanity/fetch'
+import { getSettings } from '@/sanity/fetch'
 import { siteUrl } from '@/sanity/env'
 import { urlFor } from '@/sanity/image'
 import { t } from '@/lib/dict'
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#9a3b26' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, menuPages] = await Promise.all([getSettings(), getMenuPages()])
+  const settings = await getSettings()
   const orgLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           {t.skipToContent}
         </a>
-        <Header settings={settings} menuPages={menuPages} />
+        <Header settings={settings} />
         <main id="tresc" className="flex-1" tabIndex={-1}>
           {children}
         </main>

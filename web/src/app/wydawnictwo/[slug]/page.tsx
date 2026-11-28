@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pub = await getPublication((await params).slug)
   if (!pub) return {}
   const title = [pub.title, pub.volume && `${t.volume} ${pub.volume}`].filter(Boolean).join(', ')
-  return buildMetadata({ title, seo: pub.seo, path: `/publikacje/${pub.slug}/` })
+  return buildMetadata({ title, seo: pub.seo, path: `/wydawnictwo/${pub.slug}/` })
 }
 
 export default async function PublicationPage({ params }: Props) {
@@ -31,8 +31,8 @@ export default async function PublicationPage({ params }: Props) {
   if (!pub) notFound()
   return (
     <article className="container-page py-14">
-      <Link href="/publikacje/" className="font-semibold">
-        {t.backToPublications}
+      <Link href="/wydawnictwo/" className="font-semibold">
+        {t.backToWydawnictwo}
       </Link>
       <div className="mt-10 grid gap-12 md:grid-cols-[minmax(0,20rem)_1fr]">
         <div>

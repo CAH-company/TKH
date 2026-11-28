@@ -4,6 +4,8 @@ import { t } from '@/lib/dict'
 import { SanityImg } from './SanityImg'
 
 export function PublicationCard({ pub }: { pub: PublicationListItem }) {
+  const linkCls =
+    'text-ink no-underline after:absolute after:inset-0 group-hover:text-brick group-hover:underline'
   return (
     <article className="group relative">
       <div className="grid aspect-[3/4] place-items-center overflow-hidden rounded-sm border border-line bg-paper-2">
@@ -22,12 +24,16 @@ export function PublicationCard({ pub }: { pub: PublicationListItem }) {
         )}
       </div>
       <h3 className="mt-4 text-xl font-semibold leading-snug">
-        <Link
-          href={`/publikacje/${pub.slug}/`}
-          className="text-ink no-underline after:absolute after:inset-0 group-hover:text-brick group-hover:underline"
-        >
-          {pub.title}
-        </Link>
+        {pub.externalUrl ? (
+          <a href={pub.externalUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
+            {pub.title}
+            <span className="sr-only"> {t.opensInNewTab}</span>
+          </a>
+        ) : (
+          <Link href={`/wydawnictwo/${pub.slug}/`} className={linkCls}>
+            {pub.title}
+          </Link>
+        )}
       </h3>
       <p className="mt-1 text-stone">
         {[pub.volume && `${t.volume} ${pub.volume}`, pub.year].filter(Boolean).join(' · ')}

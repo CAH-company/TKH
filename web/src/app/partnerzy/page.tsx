@@ -6,9 +6,9 @@ import { buildMetadata } from '@/lib/seo'
 import { t } from '@/lib/dict'
 import type { SponsorTier } from '@/lib/types'
 
-export const metadata: Metadata = buildMetadata({ title: t.sponsors, path: '/sponsorzy/' })
+export const metadata: Metadata = buildMetadata({ title: t.sponsors, path: '/partnerzy/' })
 
-const TIERS: SponsorTier[] = ['mecenas', 'partner', 'sponsor', 'patronat']
+const TIERS: SponsorTier[] = ['wspierajacy', 'dar', 'partner']
 
 export default async function SponsorsPage() {
   const sponsors = await getSponsors() // already filtered: active + valid on build date
@@ -26,9 +26,10 @@ export default async function SponsorsPage() {
               </h2>
               <ul className="mt-8 flex flex-wrap gap-6">
                 {list.map((s) => (
-                  <li key={s._id}>
-                    <SponsorLogo sponsor={s} size={tier === 'mecenas' ? 'lg' : 'md'} />
-                    <p className="mt-2 max-w-56 text-sm text-stone">{s.name}</p>
+                  <li key={s._id} className="max-w-sm">
+                    <SponsorLogo sponsor={s} size="lg" />
+                    <p className="mt-2 text-sm text-stone">{s.name}</p>
+                    {s.note && <p className="mt-2 text-stone">{s.note}</p>}
                   </li>
                 ))}
               </ul>

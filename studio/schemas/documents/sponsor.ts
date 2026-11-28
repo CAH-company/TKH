@@ -1,15 +1,14 @@
 import { defineField, defineType } from 'sanity'
 
 export const SPONSOR_TIERS = [
-  { title: 'Mecenas', value: 'mecenas' },
+  { title: 'Członek wspierający', value: 'wspierajacy' },
+  { title: 'Dawca w darze', value: 'dar' },
   { title: 'Partner', value: 'partner' },
-  { title: 'Sponsor', value: 'sponsor' },
-  { title: 'Patronat', value: 'patronat' },
 ] as const
 
 export const sponsor = defineType({
   name: 'sponsor',
-  title: 'Sponsor / partner',
+  title: 'Partner',
   type: 'document',
   fields: [
     defineField({ name: 'name', title: 'Nazwa', type: 'string', validation: (r) => r.required() }),
@@ -30,7 +29,7 @@ export const sponsor = defineType({
       title: 'Poziom',
       type: 'string',
       options: { list: [...SPONSOR_TIERS], layout: 'radio' },
-      initialValue: 'sponsor',
+      initialValue: 'partner',
       validation: (r) => r.required(),
     }),
     defineField({
@@ -39,6 +38,13 @@ export const sponsor = defineType({
       description: 'Mniejsza liczba = wyżej na liście.',
       type: 'number',
       initialValue: 100,
+    }),
+    defineField({
+      name: 'note',
+      title: 'Krótki opis (opcjonalnie)',
+      description: 'Np. informacja o rabacie. Pokazuje się pod logo na stronie Partnerzy.',
+      type: 'text',
+      rows: 2,
     }),
     defineField({ name: 'validFrom', title: 'Widoczny od', type: 'date' }),
     defineField({

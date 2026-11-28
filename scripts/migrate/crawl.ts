@@ -1,19 +1,21 @@
 /**
  * Step 1: crawl the old Joomla site into .cache/crawl.json (no writes to Sanity).
- *   pnpm --filter migrate crawl
+ *   pnpm --filter migrate crawl [--pages-only]
  */
 import * as cheerio from 'cheerio'
-import { LIST_PATH, STATIC_PAGES } from './config'
+import { CONTESTS, LIST_PATH, SERIES_PAGES, STATIC_PAGES } from './config'
 import { get, writeJson } from './lib'
 
 export type CrawledItem = {
-  kind: 'post' | 'page'
+  kind: 'post' | 'page' | 'publication' | 'contest'
   oldPath: string
   title: string
   html: string
   publishedAt?: string
   image?: string
   newSlug?: string
+  series?: string
+  order?: number
 }
 
 const ARTICLE_RE = /^\/index\.php\/pl\/\d+-[\w-]+\/(\d+)-([\w-]+)$/
@@ -64,9 +66,13 @@ function extract(html: string) {
   return { title, html: (body.length ? body : root).html() ?? '' }
 }
 
+const pagesOnly = process.argv.includes('--pages-only')
+
 async function main() {
   const items: CrawledItem[] = []
-  const [list, dates] = await Promise.all([listArticlePaths(), datesFromRss()])
+  const [list, dates] = pagesOnly
+    ? [new Map<string, { image?: string }>(), new Map<string, string>()]
+    : await Promise.all([listArticlePaths(), datesFromRss()])
 
   for (const [oldPath, meta] of list) {
     const { title, html } = extract(await get(oldPath))
@@ -81,6 +87,22 @@ async function main() {
       items.push({ kind: 'page', oldPath, title, html, newSlug })
     } catch (e) {
       console.warn(`! page ${oldPath}: ${(e as Error).message}`)
+    }
+  }
+  for (const s of SERIES_PAGES) {
+    try {
+      const { title, html } = extract(await get(s.path))
+      items.push({ kind: 'publication', oldPath: s.path, title, html, newSlug: s.slug, series: s.series, order: s.order })
+    } catch (e) {
+      console.warn(`! series ${s.path}: ${(e as Error).message}`)
+    }
+  }
+  for (const c of CONTESTS) {
+    try {
+      const { title, html } = extract(await get(c.path))
+      items.push({ kind: 'contest', oldPath: c.path, title, html, newSlug: c.slug })
+    } catch (e) {
+      console.warn(`! contest ${c.path}: ${(e as Error).message}`)
     }
   }
   await writeJson('crawl.json', items)

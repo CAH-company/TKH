@@ -77,22 +77,22 @@
     },
     {
       "source": "/index.php/pl/wydawnictwo/biblioteka-krakowska",
-      "destination": "/publikacje/",
+      "destination": "/wydawnictwo/biblioteka-krakowska/",
       "permanent": true
     },
     {
       "source": "/index.php/pl/wydawnictwo/fontes-cracovienses",
-      "destination": "/publikacje/",
+      "destination": "/wydawnictwo/fontes-cracovienses/",
       "permanent": true
     },
     {
       "source": "/index.php/pl/wydawnictwo/krakow-dawniej-i-dzis",
-      "destination": "/publikacje/",
+      "destination": "/wydawnictwo/krakow-dawniej-i-dzis/",
       "permanent": true
     },
     {
       "source": "/index.php/pl/wydawnictwo/krakow-w-dziejach-narodu",
-      "destination": "/publikacje/",
+      "destination": "/wydawnictwo/krakow-w-dziejach-narodu/",
       "permanent": true
     },
     {
@@ -428,6 +428,21 @@
     {
       "source": "/index.php/pl/wydawnictwo/rocznik-krakowski/zasady-przygotowania-tekstu",
       "destination": "/rocznik-krakowski-zasady-przygotowania-tekstu/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/wydawnictwo/rocznik-krakowski",
+      "destination": "https://journals.akademicka.pl/rocznikkrakowski/issue/view/331",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/sklep-internetowy",
+      "destination": "/sprzedaz-wydawnictw/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pl/galeria",
+      "destination": "/galeria/",
       "permanent": true
     }
   ]

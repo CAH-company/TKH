@@ -3,9 +3,11 @@
 import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
 import { t } from '@/lib/dict'
-import type { NavItem } from './Header'
+import { isGroup, type NavEntry } from '@/lib/nav'
 
-export function MobileNav({ items }: { items: NavItem[] }) {
+const itemCls = 'block py-3.5 text-lg font-semibold text-ink no-underline'
+
+export function MobileNav({ entries }: { entries: NavEntry[] }) {
   const [open, setOpen] = useState(false)
   const id = useId()
   useEffect(() => {
@@ -30,20 +32,31 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         id={id}
         aria-label={t.mainNav}
         hidden={!open}
-        className="absolute inset-x-0 top-[5.5rem] z-20 border-y border-line bg-paper shadow-lg"
+        className="absolute inset-x-0 top-full z-20 max-h-[80vh] overflow-y-auto border-y border-line bg-paper shadow-lg"
       >
         <ul className="container-page divide-y divide-line py-2">
-          {items.map((i) => (
-            <li key={i.href}>
-              <Link
-                href={i.href}
-                onClick={() => setOpen(false)}
-                className="block py-4 text-lg font-semibold text-ink no-underline"
-              >
-                {i.label}
-              </Link>
-            </li>
-          ))}
+          {entries.map((e) =>
+            isGroup(e) ? (
+              <li key={e.label} className="py-2">
+                <p className="eyebrow pt-2">{e.label}</p>
+                <ul>
+                  {e.items.map((i) => (
+                    <li key={i.href}>
+                      <Link href={i.href} onClick={() => setOpen(false)} className={itemCls}>
+                        {i.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={e.href}>
+                <Link href={e.href} onClick={() => setOpen(false)} className={itemCls}>
+                  {e.label}
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
       </nav>
     </div>

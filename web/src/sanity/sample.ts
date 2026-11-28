@@ -54,11 +54,11 @@ export const samplePosts: Post[] = Array.from({ length: 14 }, (_, i) => ({
 }))
 
 export const sampleSponsors: Sponsor[] = [
-  { _id: 's1', name: 'Mecenas (przykład)', tier: 'mecenas', order: 1 },
+  { _id: 's1', name: 'Mecenas (przykład)', tier: 'wspierajacy', order: 1 },
   { _id: 's2', name: 'Partner A (przykład)', tier: 'partner', order: 1 },
   { _id: 's3', name: 'Partner B (przykład)', tier: 'partner', order: 2 },
-  { _id: 's4', name: 'Sponsor (przykład)', tier: 'sponsor', order: 1 },
-  { _id: 's5', name: 'Patronat (przykład)', tier: 'patronat', order: 1 },
+  { _id: 's4', name: 'Sponsor (przykład)', tier: 'dar', order: 1 },
+  { _id: 's5', name: 'Patronat (przykład)', tier: 'partner', order: 3 },
 ]
 
 export const samplePublications: (Publication & { isFeatured?: boolean })[] = [

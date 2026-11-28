@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Triggered by a Sanity webhook (POST /repos/{owner}/{repo}/dispatches, event_type: sanity-publish)
+  # Kept for manual use; Sanity now triggers a Vercel Deploy Hook directly (see README)
   repository_dispatch:
     types: [sanity-publish]
   workflow_dispatch:

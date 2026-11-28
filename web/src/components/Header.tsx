@@ -1,51 +1,40 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import type { MenuPage, SiteSettings } from '@/lib/types'
+import type { SiteSettings } from '@/lib/types'
 import { t } from '@/lib/dict'
+import { NAV } from '@/lib/nav'
+import { DesktopNav } from './DesktopNav'
 import { MobileNav } from './MobileNav'
 
-export type NavItem = { href: string; label: string }
-
-export function Header({ settings, menuPages }: { settings: SiteSettings; menuPages: MenuPage[] }) {
-  const items: NavItem[] = [
-    ...menuPages.map((p) => ({ href: `/${p.slug}/`, label: p.title })),
-    { href: '/aktualnosci/', label: t.news },
-    { href: '/publikacje/', label: t.publications },
-    { href: '/mapa/', label: t.mapPage },
-    { href: '/sponsorzy/', label: 'Sponsorzy' },
-    { href: '/kontakt/', label: t.contact },
-  ]
+export function Header({ settings }: { settings: SiteSettings }) {
   return (
     <header className="relative border-b border-line bg-paper">
-      <div className="container-page flex items-center justify-between gap-6 py-5">
+      <div className="container-page flex items-center justify-between gap-6 py-4">
         <Link href="/" className="group flex items-center gap-4 text-ink no-underline">
-          <span
-            aria-hidden
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-sm bg-brick font-serif text-lg font-semibold text-white"
-          >
-            {(settings.shortName ?? 'T').slice(0, 1)}
-          </span>
+          <Image
+            src="/brand/logo-t.png"
+            alt=""
+            width={56}
+            height={55}
+            priority
+            className="h-14 w-auto shrink-0"
+          />
           <span className="leading-tight">
             <span className="block font-serif text-lg font-semibold sm:text-xl">
               {settings.shortName ?? settings.name}
             </span>
-            <span className="hidden max-w-xs text-sm text-stone sm:block">{settings.name}</span>
+            <span className="hidden max-w-sm text-sm text-stone sm:block">{settings.name}</span>
           </span>
         </Link>
-        <nav aria-label={t.mainNav} className="hidden lg:block">
-          <ul className="flex flex-wrap items-center gap-x-7 gap-y-2">
-            {items.map((i) => (
-              <li key={i.href}>
-                <Link
-                  href={i.href}
-                  className="font-semibold text-ink no-underline hover:text-brick hover:underline"
-                >
-                  {i.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <MobileNav items={items} />
+        <Link href="/czlonkostwo/" className="btn hidden lg:inline-flex">
+          {t.becomeMember}
+        </Link>
+        <MobileNav entries={NAV} />
+      </div>
+      <div className="hidden border-t border-line lg:block">
+        <div className="container-page py-3">
+          <DesktopNav entries={NAV} />
+        </div>
       </div>
     </header>
   )

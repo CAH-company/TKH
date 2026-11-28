@@ -2,7 +2,7 @@ import type { StructureResolver } from 'sanity/structure'
 
 /**
  * Editor menu mirrors the public site:
- *   Aktualności · Sponsorzy · Publikacje · Mapa (miejsca + etykiety)
+ *   Aktualności · Odczyty wtorkowe · Konkursy · Galeria · Partnerzy · Wydawnictwo · Mapa
  * Rarely used things live under "Pozostałe".
  */
 export const structure: StructureResolver = (S) =>
@@ -18,23 +18,48 @@ export const structure: StructureResolver = (S) =>
             .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
         ),
       S.listItem()
-        .title('Sponsorzy i partnerzy')
+        .title('Odczyty wtorkowe (grafika z harmonogramem)')
+        .icon(() => '🗓️')
+        .child(
+          S.documentList()
+            .title('Odczyty wtorkowe')
+            .filter('_type == "page" && slug.current == "odczyty"')
+            .apiVersion('2025-01-01'),
+        ),
+      S.listItem()
+        .title('Konkursy')
+        .icon(() => '🏆')
+        .child(
+          S.documentTypeList('contest')
+            .title('Konkursy')
+            .defaultOrdering([{ field: 'date', direction: 'desc' }]),
+        ),
+      S.listItem()
+        .title('Galeria')
+        .icon(() => '🖼️')
+        .child(
+          S.documentTypeList('galleryImage')
+            .title('Galeria')
+            .defaultOrdering([{ field: 'order', direction: 'asc' }]),
+        ),
+      S.listItem()
+        .title('Partnerzy')
         .icon(() => '🤝')
         .child(
           S.documentTypeList('sponsor')
-            .title('Sponsorzy i partnerzy')
+            .title('Partnerzy')
             .defaultOrdering([
               { field: 'tier', direction: 'asc' },
               { field: 'order', direction: 'asc' },
             ]),
         ),
       S.listItem()
-        .title('Publikacje')
+        .title('Wydawnictwo')
         .icon(() => '📚')
         .child(
           S.documentTypeList('publication')
-            .title('Publikacje')
-            .defaultOrdering([{ field: 'year', direction: 'desc' }]),
+            .title('Wydawnictwo')
+            .defaultOrdering([{ field: 'order', direction: 'asc' }]),
         ),
       S.listItem()
         .title('Mapa')

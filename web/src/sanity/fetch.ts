@@ -4,6 +4,9 @@ import { useSampleData } from './env'
 import * as q from './queries'
 import * as sample from './sample'
 import type {
+  Contest,
+  ContestListItem,
+  GalleryItem,
   MenuPage,
   Place,
   PlaceCategory,
@@ -65,3 +68,7 @@ export const getPlace = (slug: string) =>
   )
 export const getPlaceCategories = () =>
   fetchOr<PlaceCategory[]>(q.placeCategoriesQuery, {}, sample.samplePlaceCategories)
+
+export const getContests = () => fetchOr<ContestListItem[]>(q.contestsQuery, {}, [])
+export const getContest = (slug: string) => fetchOr<Contest | null>(q.contestQuery, { slug }, null)
+export const getGallery = () => fetchOr<GalleryItem[]>(q.galleryQuery, {}, [])

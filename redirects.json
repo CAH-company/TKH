@@ -1,10 +1,10 @@
 {
   "/index.php/pl/": "/",
   "/index.php/pl/kontakt": "/kontakt/",
-  "/index.php/pl/wydawnictwo/biblioteka-krakowska": "/publikacje/",
-  "/index.php/pl/wydawnictwo/fontes-cracovienses": "/publikacje/",
-  "/index.php/pl/wydawnictwo/krakow-dawniej-i-dzis": "/publikacje/",
-  "/index.php/pl/wydawnictwo/krakow-w-dziejach-narodu": "/publikacje/",
+  "/index.php/pl/wydawnictwo/biblioteka-krakowska": "/wydawnictwo/biblioteka-krakowska/",
+  "/index.php/pl/wydawnictwo/fontes-cracovienses": "/wydawnictwo/fontes-cracovienses/",
+  "/index.php/pl/wydawnictwo/krakow-dawniej-i-dzis": "/wydawnictwo/krakow-dawniej-i-dzis/",
+  "/index.php/pl/wydawnictwo/krakow-w-dziejach-narodu": "/wydawnictwo/krakow-w-dziejach-narodu/",
   "/index.php/pl/13-aktualnosci/228-odczyt-naukowy-dra-tadeusza-perzanowskiego-3-listopada-2026-r": "/aktualnosci/odczyt-naukowy-dra-tadeusza-perzanowskiego-3-listopada-2026-r/",
   "/index.php/pl/13-aktualnosci/227-odczyty-naukowe-w-listopadzie-2026-r": "/aktualnosci/odczyty-naukowe-w-listopadzie-2026-r/",
   "/index.php/pl/13-aktualnosci/226-seminarium-poswiecone-profesorowi-erazmowi-kuzmie": "/aktualnosci/seminarium-poswiecone-profesorowi-erazmowi-kuzmie/",
@@ -71,5 +71,8 @@
   "/index.php/pl/wydawnictwo/rocznik-krakowski/rk-redakcja": "/rocznik-krakowski-redakcja/",
   "/index.php/pl/wydawnictwo/rocznik-krakowski/recenzenci": "/rocznik-krakowski-recenzenci/",
   "/index.php/pl/wydawnictwo/rocznik-krakowski/procedura-recenzowania": "/rocznik-krakowski-procedura-recenzowania/",
-  "/index.php/pl/wydawnictwo/rocznik-krakowski/zasady-przygotowania-tekstu": "/rocznik-krakowski-zasady-przygotowania-tekstu/"
+  "/index.php/pl/wydawnictwo/rocznik-krakowski/zasady-przygotowania-tekstu": "/rocznik-krakowski-zasady-przygotowania-tekstu/",
+  "/index.php/pl/wydawnictwo/rocznik-krakowski": "https://journals.akademicka.pl/rocznikkrakowski/issue/view/331",
+  "/index.php/pl/sklep-internetowy": "/sprzedaz-wydawnictw/",
+  "/index.php/pl/galeria": "/galeria/"
 }

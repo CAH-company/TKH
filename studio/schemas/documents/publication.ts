@@ -17,7 +17,23 @@ export const publication = defineType({
       name: 'series',
       title: 'Seria',
       type: 'string',
-      options: { list: ['Rocznik Krakowski', 'Biblioteka Krakowska', 'Inne'] },
+      options: {
+        list: [
+          'Rocznik Krakowski',
+          'Biblioteka Krakowska',
+          'Fontes Cracovienses',
+          'Kraków dawniej i dziś',
+          'Kraków w dziejach narodu',
+          'Inne',
+        ],
+      },
+    }),
+    defineField({
+      name: 'order',
+      title: 'Kolejność na liście',
+      description: 'Mniejsza liczba = wyżej.',
+      type: 'number',
+      initialValue: 100,
     }),
     defineField({ name: 'volume', title: 'Tom', type: 'string' }),
     defineField({

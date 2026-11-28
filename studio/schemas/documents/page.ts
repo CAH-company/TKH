@@ -1,6 +1,16 @@
 import { defineField, defineType } from 'sanity'
 
-const RESERVED = ['aktualnosci', 'publikacje', 'sponsorzy', 'kontakt', 'wydarzenia', '404']
+const RESERVED = [
+  'aktualnosci',
+  'wydawnictwo',
+  'partnerzy',
+  'kontakt',
+  'konkursy',
+  'galeria',
+  'mapa',
+  'miejsca',
+  '404',
+]
 
 export const page = defineType({
   name: 'page',
@@ -34,6 +44,13 @@ export const page = defineType({
       title: 'Kolejność w menu',
       type: 'number',
       initialValue: 100,
+    }),
+    defineField({
+      name: 'heroImage',
+      title: 'Grafika na górze strony',
+      description:
+        'Opcjonalna duża grafika nad treścią, np. harmonogram odczytów na dany miesiąc (z Canvy). Wystarczy ją podmienić, żeby zaktualizować stronę.',
+      type: 'imageWithAlt',
     }),
     defineField({ name: 'body', title: 'Treść', type: 'blockContent' }),
     defineField({ name: 'seo', title: 'SEO', type: 'seo' }),

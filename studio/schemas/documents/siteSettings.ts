@@ -17,7 +17,26 @@ export const siteSettings = defineType({
     defineField({ name: 'email', title: 'E-mail', type: 'string', validation: (r) => r.email() }),
     defineField({ name: 'phone', title: 'Telefon', type: 'string' }),
     defineField({ name: 'officeHours', title: 'Godziny dyżurów', type: 'text', rows: 3 }),
+    defineField({ name: 'nip', title: 'NIP', type: 'string' }),
+    defineField({ name: 'bankAccount', title: 'Numer konta bankowego', type: 'string' }),
     defineField({ name: 'mapUrl', title: 'Link do mapy', type: 'url' }),
+    defineField({
+      name: 'heritageHub',
+      title: 'Europa Nostra Heritage Hub w Krakowie',
+      description: 'Wyróżniony blok na stronie głównej (logo + link).',
+      type: 'object',
+      fields: [
+        defineField({ name: 'title', title: 'Tytuł bloku', type: 'string' }),
+        defineField({ name: 'text', title: 'Krótki opis', type: 'text', rows: 3 }),
+        defineField({ name: 'logo', title: 'Logo', type: 'imageWithAlt' }),
+        defineField({
+          name: 'url',
+          title: 'Adres strony',
+          type: 'url',
+          validation: (r) => r.uri({ scheme: ['http', 'https'] }),
+        }),
+      ],
+    }),
     defineField({
       name: 'social',
       title: 'Media społecznościowe',

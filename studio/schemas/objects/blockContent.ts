@@ -44,6 +44,7 @@ export const blockContent = defineType({
       },
     }),
     defineArrayMember({ type: 'imageWithAlt' }),
+    defineArrayMember({ type: 'simpleTable' }),
     defineArrayMember({
       name: 'fileAttachment',
       title: 'Plik (PDF)',

@@ -31,7 +31,7 @@ export type PostListItem = {
 
 export type Post = PostListItem & { body?: Body; seo?: Seo }
 
-export type SponsorTier = 'mecenas' | 'partner' | 'sponsor' | 'patronat'
+export type SponsorTier = 'wspierajacy' | 'dar' | 'partner'
 
 export type Sponsor = {
   _id: string
@@ -39,6 +39,7 @@ export type Sponsor = {
   url?: string
   tier: SponsorTier
   order?: number
+  note?: string
   logo?: SanityImage
 }
 
@@ -49,6 +50,8 @@ export type PublicationListItem = {
   series?: string
   volume?: string
   year?: number
+  order?: number
+  externalUrl?: string
   cover?: SanityImage
 }
 
@@ -59,7 +62,14 @@ export type Publication = PublicationListItem & {
   seo?: Seo
 }
 
-export type Page = { _id: string; title: string; slug: string; body?: Body; seo?: Seo }
+export type Page = {
+  _id: string
+  title: string
+  slug: string
+  heroImage?: SanityImage
+  body?: Body
+  seo?: Seo
+}
 
 export type MenuPage = { title: string; slug: string }
 
@@ -71,6 +81,9 @@ export type SiteSettings = {
   email?: string
   phone?: string
   officeHours?: string
+  nip?: string
+  bankAccount?: string
+  heritageHub?: { title?: string; text?: string; url?: string; logo?: SanityImage }
   mapUrl?: string
   social?: { label: string; url: string }[]
   footerText?: string
@@ -103,4 +116,23 @@ export type Place = PlaceListItem & {
   openingHours?: string
   website?: string
   phone?: string
+}
+
+export type ContestListItem = {
+  _id: string
+  title: string
+  slug: string
+  status: 'current' | 'archive'
+  date?: string
+  excerpt?: string
+  image?: SanityImage
+}
+
+export type Contest = ContestListItem & { body?: Body }
+
+export type GalleryItem = {
+  _id: string
+  caption?: string
+  date?: string
+  image: SanityImage
 }

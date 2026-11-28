@@ -28,6 +28,7 @@ export const STATIC_PAGES: Record<string, string> = {
   '/index.php/pl/kursy-dla-mlodziezy': 'kursy-dla-mlodziezy',
   '/index.php/pl/wystawa': 'wystawa',
   '/index.php/pl/wydawnictwo': 'wydawnictwo',
+  '/index.php/pl/sklep-internetowy': 'sprzedaz-wydawnictw',
   '/index.php/pl/wydawnictwo/rocznik-krakowski/rk-redakcja': 'rocznik-krakowski-redakcja',
   '/index.php/pl/wydawnictwo/rocznik-krakowski/recenzenci': 'rocznik-krakowski-recenzenci',
   '/index.php/pl/wydawnictwo/rocznik-krakowski/procedura-recenzowania':
@@ -40,9 +41,27 @@ export const STATIC_PAGES: Record<string, string> = {
 export const FIXED_REDIRECTS: Record<string, string> = {
   '/index.php/pl/': '/',
   '/index.php/pl/kontakt': '/kontakt/',
-  '/index.php/pl/wydawnictwo/biblioteka-krakowska': '/publikacje/',
-  '/index.php/pl/wydawnictwo/fontes-cracovienses': '/publikacje/',
-  '/index.php/pl/wydawnictwo/krakow-dawniej-i-dzis': '/publikacje/',
-  '/index.php/pl/wydawnictwo/krakow-w-dziejach-narodu': '/publikacje/',
-  // TODO: galeria, wideo, sklep-internetowy, wyglos-odczyttmhzk – decide target
+  '/index.php/pl/wydawnictwo/biblioteka-krakowska': '/wydawnictwo/biblioteka-krakowska/',
+  '/index.php/pl/wydawnictwo/fontes-cracovienses': '/wydawnictwo/fontes-cracovienses/',
+  '/index.php/pl/wydawnictwo/krakow-dawniej-i-dzis': '/wydawnictwo/krakow-dawniej-i-dzis/',
+  '/index.php/pl/wydawnictwo/krakow-w-dziejach-narodu': '/wydawnictwo/krakow-w-dziejach-narodu/',
+  '/index.php/pl/wydawnictwo/rocznik-krakowski': 'https://journals.akademicka.pl/rocznikkrakowski/issue/view/331',
+  '/index.php/pl/sklep-internetowy': '/sprzedaz-wydawnictw/',
+  '/index.php/pl/galeria': '/galeria/',
+  // TODO: wideo, wyglos-odczyttmhzk – decide target
 }
+
+/** Publication series pages (old path → card in "Wydawnictwo"). */
+export const SERIES_PAGES = [
+  { path: '/index.php/pl/wydawnictwo/biblioteka-krakowska', slug: 'biblioteka-krakowska', series: 'Biblioteka Krakowska', order: 20 },
+  { path: '/index.php/pl/wydawnictwo/fontes-cracovienses', slug: 'fontes-cracovienses', series: 'Fontes Cracovienses', order: 30 },
+  { path: '/index.php/pl/wydawnictwo/krakow-dawniej-i-dzis', slug: 'krakow-dawniej-i-dzis', series: 'Kraków dawniej i dziś', order: 40 },
+  { path: '/index.php/pl/wydawnictwo/krakow-w-dziejach-narodu', slug: 'krakow-w-dziejach-narodu', series: 'Kraków w dziejach narodu', order: 50 },
+]
+
+/** Archived contests (old article path → contest document). */
+export const CONTESTS = [
+  { path: '/index.php/pl/13-aktualnosci/121-konkurs-plastyczny-tradycje-krakowskie', slug: 'tradycje-krakowskie' },
+  { path: '/index.php/pl/13-aktualnosci/122-konkurs-plastyczny-jaki-widok-z-krakowa-chcialbym-zobaczyc-przez-wlasne-okno', slug: 'jaki-widok-z-krakowa-chcialbym-zobaczyc-przez-wlasne-okno' },
+  { path: '/index.php/pl/13-aktualnosci/109-konkurs-plastyczny', slug: 'krakow-moje-miasto' },
+]

@@ -18,6 +18,42 @@ const components: PortableTextComponents = {
         {value.caption && <figcaption>{value.caption}</figcaption>}
       </figure>
     ),
+    simpleTable: ({
+      value,
+    }: {
+      value: { caption?: string; hasHeader?: boolean; rows?: { _key: string; cells?: string[] }[] }
+    }) => {
+      const rows = value.rows ?? []
+      const head = value.hasHeader !== false ? rows[0] : undefined
+      const bodyRows = head ? rows.slice(1) : rows
+      return (
+        <div className="table-wrap">
+          <table>
+            {value.caption && <caption>{value.caption}</caption>}
+            {head && (
+              <thead>
+                <tr>
+                  {(head.cells ?? []).map((c, i) => (
+                    <th key={i} scope="col">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            )}
+            <tbody>
+              {bodyRows.map((r) => (
+                <tr key={r._key}>
+                  {(r.cells ?? []).map((c, i) => (
+                    <td key={i}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    },
     fileAttachment: ({ value }: { value: { title?: string; url?: string } }) =>
       value.url ? (
         <p>

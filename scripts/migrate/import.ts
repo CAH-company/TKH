@@ -54,6 +54,14 @@ const blockContentType = Schema.compile({
           },
         },
         { name: 'imageWithAlt', type: 'image', fields: [{ name: 'alt', type: 'string' }] },
+        {
+          name: 'simpleTable',
+          type: 'object',
+          fields: [
+            { name: 'hasHeader', type: 'boolean' },
+            { name: 'rows', type: 'array', of: [{ type: 'object', name: 'tableRow', fields: [{ name: 'cells', type: 'array', of: [{ type: 'string' }] }] }] },
+          ],
+        },
       ],
     },
   ],
@@ -83,6 +91,23 @@ function toBlocks(html: string, pending: Pending) {
   return htmlToBlocks(clean(html), blockContentType, {
     parseHtml: (h) => new JSDOM(h).window.document,
     rules: [
+      {
+        deserialize(el, _next, block) {
+          if ((el as Element).tagName?.toLowerCase() !== 'table') return undefined
+          const text = (n: Element) => (n.textContent ?? '').replace(/\s+/g, ' ').trim()
+          const rows = Array.from((el as Element).querySelectorAll('tr'))
+            .map((tr) => ({
+              _type: 'tableRow',
+              _key: Math.random().toString(36).slice(2, 12),
+              cells: Array.from(tr.children)
+                .filter((c) => /^t[dh]$/i.test(c.tagName))
+                .map((c) => text(c).replace(/^-$/, '–')),
+            }))
+            .filter((r) => r.cells.some(Boolean))
+          if (!rows.length) return undefined
+          return block({ _type: 'simpleTable', hasHeader: true, rows } as never)
+        },
+      },
       {
         deserialize(el) {
           if ((el as Element).tagName?.toLowerCase() !== 'img') return undefined
@@ -141,7 +166,7 @@ async function resolveAssets(blocks: Record<string, unknown>[]) {
     for (const m of markDefs) {
       if (m._type !== 'link' || !m.href) continue
       const href = m.href
-      if (/\.pdf($|\?)/i.test(href) && isOldAsset(href)) {
+      if (/\.(pdf|docx?|xlsx?|zip)($|\?)/i.test(href) && isOldAsset(href)) {
         try {
           m.href = (await upload('file', abs(href))).url
         } catch (e) {
@@ -201,6 +226,19 @@ async function main() {
         mainImage,
         isPinned: false,
       })
+    } else if (item.kind === 'publication') {
+      const { body: description, ...rest } = base
+      tx.createOrReplace({
+        ...rest,
+        _type: 'publication',
+        title: item.series ?? base.title,
+        series: item.series,
+        order: item.order ?? 100,
+        description,
+        isFeatured: true,
+      })
+    } else if (item.kind === 'contest') {
+      tx.createOrReplace({ ...base, _type: 'contest', status: 'archive' })
     } else {
       tx.createOrReplace({ ...base, _type: 'page', showInMenu: false })
     }

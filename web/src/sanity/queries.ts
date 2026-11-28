@@ -24,11 +24,11 @@ export const postQuery = defineQuery(
 export const sponsorsQuery = defineQuery(`*[_type == "sponsor" && isActive != false
   && (!defined(validFrom) || validFrom <= $today)
   && (!defined(validTo) || validTo >= $today)]
-  | order(select(tier == "mecenas" => 0, tier == "partner" => 1, tier == "sponsor" => 2, 3) asc, order asc, name asc){
-  _id, name, url, tier, order, logo${image} }`)
+  | order(select(tier == "wspierajacy" => 0, tier == "dar" => 1, tier == "partner" => 2, 3) asc, order asc, name asc){
+  _id, name, url, tier, order, note, logo${image} }`)
 
 export const publicationsQuery = defineQuery(
-  `*[_type == "publication" && defined(slug.current)] | order(year desc, volume desc){ _id, title, "slug": slug.current, series, volume, year, isFeatured, cover${image} }`,
+  `*[_type == "publication" && defined(slug.current)] | order(order asc, year desc, volume desc){ _id, title, "slug": slug.current, series, volume, year, order, externalUrl, isFeatured, cover${image} }`,
 )
 
 export const publicationQuery = defineQuery(`*[_type == "publication" && slug.current == $slug][0]{
@@ -41,7 +41,7 @@ export const pagesQuery = defineQuery(
 )
 
 export const pageQuery = defineQuery(
-  `*[_type == "page" && slug.current == $slug][0]{ _id, title, "slug": slug.current, ${body}, seo }`,
+  `*[_type == "page" && slug.current == $slug][0]{ _id, title, "slug": slug.current, heroImage${image}, ${body}, seo }`,
 )
 
 const placeCategory = `category->{ title, "slug": slug.current, color }`
@@ -62,4 +62,18 @@ export const placeQuery = defineQuery(
 export const placeCategoriesQuery = defineQuery(
   `*[_type == "placeCategory" && defined(slug.current)] | order(order asc, title asc){
     _id, title, "slug": slug.current, color, icon }`,
+)
+
+const contestFields = `_id, title, "slug": slug.current, status, date, excerpt, image${image}`
+
+export const contestsQuery = defineQuery(
+  `*[_type == "contest" && defined(slug.current)] | order(date desc, title asc){ ${contestFields} }`,
+)
+
+export const contestQuery = defineQuery(
+  `*[_type == "contest" && slug.current == $slug][0]{ ${contestFields}, ${body} }`,
+)
+
+export const galleryQuery = defineQuery(
+  `*[_type == "galleryImage" && defined(image.asset)] | order(order asc, date desc){ _id, caption, date, image${image} }`,
 )

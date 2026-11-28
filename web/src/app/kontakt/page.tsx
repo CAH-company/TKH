@@ -47,6 +47,13 @@ export default async function ContactPage() {
               </dd>
             </div>
           )}
+          {(s.nip || s.bankAccount) && (
+            <div>
+              <dt className="eyebrow">Dane do przelewu</dt>
+              {s.nip && <dd className="mt-2">NIP {s.nip}</dd>}
+              {s.bankAccount && <dd className="mt-1">Konto: {s.bankAccount}</dd>}
+            </div>
+          )}
           {s.officeHours && (
             <div>
               <dt className="eyebrow">{t.officeHours}</dt>

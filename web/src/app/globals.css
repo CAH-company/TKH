@@ -64,7 +64,26 @@
 
   /* Rich text from the CMS */
   .prose-cms {
-    @apply max-w-[68ch] text-[1.05rem];
+    @apply text-[1.05rem];
+  }
+  .prose-cms > :not(.table-wrap) {
+    @apply max-w-[68ch];
+  }
+  .prose-cms .table-wrap {
+    @apply max-w-4xl overflow-x-auto;
+  }
+  .prose-cms table {
+    @apply w-full border-collapse text-base;
+  }
+  .prose-cms caption {
+    @apply pb-2 text-left font-serif text-xl font-semibold;
+  }
+  .prose-cms th,
+  .prose-cms td {
+    @apply border-b border-line px-3 py-2 text-left align-top;
+  }
+  .prose-cms thead th {
+    @apply border-b-2 border-ink bg-paper-2 font-semibold;
   }
   .prose-cms > * + * {
     @apply mt-5;

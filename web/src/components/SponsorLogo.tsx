@@ -4,11 +4,12 @@ import { t } from '@/lib/dict'
 
 export function SponsorLogo({ sponsor, size = 'md' }: { sponsor: Sponsor; size?: 'md' | 'lg' }) {
   const box = size === 'lg' ? 'h-28 w-56' : 'h-20 w-40'
+  const maxH = size === 'lg' ? 'max-h-20' : 'max-h-12'
   const inner = sponsor.logo?.asset ? (
     <SanityImg
       image={{ ...sponsor.logo, alt: sponsor.logo.alt || sponsor.name }}
       width={size === 'lg' ? 448 : 320}
-      className="max-h-full w-auto object-contain"
+      className={`${maxH} h-auto w-auto max-w-full object-contain`}
     />
   ) : (
     <span className="text-center font-serif text-stone">{sponsor.name}</span>
