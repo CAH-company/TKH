@@ -28,7 +28,7 @@ export default async function MapPage() {
           role="note"
           className="inline-flex items-center gap-3 rounded-sm border border-line bg-paper-2 px-5 py-3 text-lg text-stone"
         >
-          <LuConstruction aria-hidden className="h-5 w-5 shrink-0 text-brick" />
+          <LuConstruction aria-hidden className="h-5 w-5 shrink-0 text-accent" />
           {t.mapInPrep}
         </p>
       </div>

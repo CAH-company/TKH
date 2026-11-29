@@ -2,10 +2,20 @@ import { defineQuery } from 'next-sanity'
 
 const image = `{ ..., asset->{ _id, url, metadata { dimensions, lqip } } }`
 const body = `body[]{ ..., _type == "imageWithAlt" => ${image}, _type == "fileAttachment" => { ..., "url": asset->url } }`
-const postFields = `_id, title, "slug": slug.current, publishedAt, excerpt, isPinned, mainImage${image}, category->{ title, "slug": slug.current }`
+const postFields = `_id, _updatedAt, title, "slug": slug.current, publishedAt, excerpt, isPinned, mainImage${image}, category->{ title, "slug": slug.current }`
 
 export const settingsQuery = defineQuery(
   `*[_type == "siteSettings" && _id == "siteSettings"][0]{ ..., logo${image}, seo{ ..., ogImage${image} } }`,
+)
+
+const navHref = `select(defined(page) => "/" + page->slug.current + "/", defined(section) => section, url)`
+
+export const navigationQuery = defineQuery(
+  `*[_type == "navigation" && _id == "navigation"][0]{ entries[]{ label, "href": ${navHref}, children[]{ label, "href": ${navHref} } } }`,
+)
+
+export const homePageQuery = defineQuery(
+  `*[_type == "homePage" && _id == "homePage"][0]{ ..., seo{ ..., ogImage${image} } }`,
 )
 
 export const menuPagesQuery = defineQuery(
@@ -37,7 +47,7 @@ export const publicationQuery = defineQuery(`*[_type == "publication" && slug.cu
   "pdfUrl": pdf.asset->url, externalUrl, seo }`)
 
 export const pagesQuery = defineQuery(
-  `*[_type == "page" && defined(slug.current)]{ "slug": slug.current }`,
+  `*[_type == "page" && defined(slug.current)]{ "slug": slug.current, _updatedAt }`,
 )
 
 export const pageQuery = defineQuery(
@@ -74,6 +84,14 @@ export const contestQuery = defineQuery(
   `*[_type == "contest" && slug.current == $slug][0]{ ${contestFields}, ${body} }`,
 )
 
-export const galleryQuery = defineQuery(
-  `*[_type == "galleryImage" && defined(image.asset)] | order(order asc, date desc){ _id, caption, date, image${image} }`,
+export const albumsQuery = defineQuery(
+  `*[_type == "galleryAlbum" && defined(slug.current) && count(images) > 0] | order(date desc, title asc){
+    _id, title, "slug": slug.current, date, description, "count": count(images),
+    cover${image}, "first": images[0]${image} }`,
+)
+
+export const albumQuery = defineQuery(
+  `*[_type == "galleryAlbum" && slug.current == $slug][0]{
+    _id, title, "slug": slug.current, date, description, "count": count(images),
+    images[]${image} }`,
 )

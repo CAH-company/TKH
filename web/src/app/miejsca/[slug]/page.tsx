@@ -91,7 +91,7 @@ export default async function PlacePage({ params }: Props) {
         <p className="text-sm font-semibold uppercase tracking-wide" style={{ color }}>
           {place.category.title}
         </p>
-        <h1 className="mt-2 text-4xl font-semibold leading-tight sm:text-5xl">{place.name}</h1>
+        <h1 className="mt-2 text-4xl font-bold leading-tight sm:text-5xl">{place.name}</h1>
         {place.teaser && <p className="mt-4 max-w-3xl text-xl text-stone">{place.teaser}</p>}
       </div>
 
@@ -113,7 +113,7 @@ export default async function PlacePage({ params }: Props) {
           )}
           {place.gallery && place.gallery.length > 0 && (
             <section aria-labelledby="galeria" className="mt-12">
-              <h2 id="galeria" className="text-2xl font-semibold">
+              <h2 id="galeria" className="text-2xl font-bold">
                 {t.gallery}
               </h2>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">

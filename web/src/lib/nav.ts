@@ -4,6 +4,22 @@ export type NavLink = { href: string; label: string }
 export type NavGroup = { label: string; items: NavLink[] }
 export type NavEntry = NavLink | NavGroup
 
+import type { NavConfig } from './types'
+
+/** Turns the menu stored in Sanity into NavEntry[]; returns the built-in NAV when it is empty or invalid. */
+export function resolveNav(config: NavConfig | null): NavEntry[] {
+  const out: NavEntry[] = []
+  for (const e of config?.entries ?? []) {
+    if (e.children?.length) {
+      const items = e.children.filter((c) => c.href).map((c) => ({ href: c.href!, label: c.label }))
+      if (items.length) out.push({ label: e.label, items })
+    } else if (e.href) {
+      out.push({ href: e.href, label: e.label })
+    }
+  }
+  return out.length ? out : NAV
+}
+
 export const isGroup = (e: NavEntry): e is NavGroup => 'items' in e
 
 /** Main menu. Slugs refer to pages migrated into Sanity (type "page"). */

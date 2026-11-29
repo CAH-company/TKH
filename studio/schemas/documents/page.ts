@@ -37,6 +37,7 @@ export const page = defineType({
       name: 'showInMenu',
       title: 'Pokaż w menu',
       type: 'boolean',
+      hidden: true,
       initialValue: false,
     }),
     defineField({
@@ -44,6 +45,7 @@ export const page = defineType({
       title: 'Kolejność w menu',
       type: 'number',
       initialValue: 100,
+      hidden: true,
     }),
     defineField({
       name: 'heroImage',

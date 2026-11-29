@@ -6,7 +6,10 @@ import * as sample from './sample'
 import type {
   Contest,
   ContestListItem,
-  GalleryItem,
+  GalleryAlbum,
+  GalleryAlbumListItem,
+  HomeContent,
+  NavConfig,
   MenuPage,
   Place,
   PlaceCategory,
@@ -51,7 +54,7 @@ export const getPublication = (slug: string) =>
     { slug },
     sample.samplePublications.find((p) => p.slug === slug) ?? null,
   )
-export const getPageSlugs = () => fetchOr<{ slug: string }[]>(q.pagesQuery, {}, sample.samplePages)
+export const getPageSlugs = () => fetchOr<{ slug: string; _updatedAt?: string }[]>(q.pagesQuery, {}, sample.samplePages)
 export const getPage = (slug: string) =>
   fetchOr<Page | null>(
     q.pageQuery,
@@ -71,4 +74,7 @@ export const getPlaceCategories = () =>
 
 export const getContests = () => fetchOr<ContestListItem[]>(q.contestsQuery, {}, [])
 export const getContest = (slug: string) => fetchOr<Contest | null>(q.contestQuery, { slug }, null)
-export const getGallery = () => fetchOr<GalleryItem[]>(q.galleryQuery, {}, [])
+export const getAlbums = () => fetchOr<GalleryAlbumListItem[]>(q.albumsQuery, {}, [])
+export const getAlbum = (slug: string) => fetchOr<GalleryAlbum | null>(q.albumQuery, { slug }, null)
+export const getHome = () => fetchOr<HomeContent | null>(q.homePageQuery, {}, null)
+export const getNavConfig = () => fetchOr<NavConfig | null>(q.navigationQuery, {}, null)

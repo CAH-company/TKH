@@ -12,7 +12,7 @@ export function NewsList({ posts, page }: { posts: PostListItem[]; page: number 
       <PageHeader title={page > 1 ? `${t.news} – ${t.page.toLowerCase()} ${page}` : t.news} />
       <div className="container-page py-14">
         {items.length ? (
-          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+          <div className="border-b border-line">
             {items.map((p) => (
               <PostCard key={p._id} post={p} headingLevel="h2" />
             ))}

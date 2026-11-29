@@ -8,15 +8,15 @@ export const KRAKOW_BOUNDS: [[number, number], [number, number]] = [
 ]
 export const KRAKOW_CENTER: [number, number] = [19.9385, 50.0614]
 
-/** Muted light palette matching the site (beige paper, brick accents). */
+/** Muted light palette matching the site (cool plaster, teal accents). */
 const flavor = {
   ...namedFlavor('light'),
-  background: '#f2ede4',
-  earth: '#f2ede4',
-  buildings: '#e4d9c9',
-  water: '#cddbdf',
-  park_a: '#e2e5d0',
-  park_b: '#e2e5d0',
+  background: '#e7eef0',
+  earth: '#e7eef0',
+  buildings: '#d5e0e3',
+  water: '#bcd7df',
+  park_a: '#dbe6d9',
+  park_b: '#dbe6d9',
 }
 
 /**

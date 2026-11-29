@@ -1,24 +1,74 @@
 import {
   BookIcon,
   CalendarIcon,
+  CogIcon,
   DocumentTextIcon,
+  FolderIcon,
+  HomeIcon,
   ImagesIcon,
+  MenuIcon,
   PinIcon,
   StarIcon,
   TagIcon,
   UsersIcon,
 } from '@sanity/icons'
-import type { StructureResolver } from 'sanity/structure'
+import type { ComponentType } from 'react'
+import type { StructureBuilder, StructureResolver } from 'sanity/structure'
 
 /**
- * Editor menu mirrors the public site:
- *   Aktualności · Odczyty wtorkowe · Konkursy · Galeria · Partnerzy · Wydawnictwo · Mapa
- * Rarely used things live under "Pozostałe".
+ * Editor menu mirrors the public site, so people find things where they see them:
+ *   Strona główna · Menu · Aktualności · O Towarzystwie · Działalność · Galeria · Wydawnictwo …
+ * "Strony" are grouped by slug. Pages that fit no group appear under "Inne strony",
+ * so nothing is ever hidden from editors.
  */
+const ABOUT = [
+  'o-towarzystwie',
+  'historia',
+  'statut',
+  'wladze',
+  'walne-zgromadzenie',
+  'czlonkowie-honorowi',
+  'nagrody',
+  'komitety',
+  'komitet-do-spraw-mlodziezy',
+  'komitet-opieki-nad-kopcem-jozefa-pilsudskiego',
+  'komitet-opieki-nad-zabytkami-kultury-zydowskiej',
+  'siedziba',
+  'logo',
+  'czlonkostwo',
+]
+const ACTIVITIES = ['odczyty', 'sesje-naukowe', 'kursy-dla-mlodziezy', 'wystawa']
+const PUBLISHING = [
+  'wydawnictwo',
+  'sprzedaz-wydawnictw',
+  'rocznik-krakowski-redakcja',
+  'rocznik-krakowski-recenzenci',
+  'rocznik-krakowski-procedura-recenzowania',
+  'rocznik-krakowski-zasady-przygotowania-tekstu',
+]
+const GROUPED = [...ABOUT, ...ACTIVITIES, ...PUBLISHING]
+
+const pagesIn = (S: StructureBuilder, title: string, slugs: string[]) =>
+  S.documentList()
+    .title(title)
+    .apiVersion('2025-01-01')
+    .schemaType('page')
+    .filter('_type == "page" && slug.current in $slugs')
+    .params({ slugs })
+    .defaultOrdering([{ field: 'title', direction: 'asc' }])
+
+const singleton = (S: StructureBuilder, title: string, type: string, icon: ComponentType) =>
+  S.listItem()
+    .title(title)
+    .id(type)
+    .icon(icon)
+    .child(S.document().schemaType(type).documentId(type).title(title))
+
 export const structure: StructureResolver = (S) =>
   S.list()
     .title('Panel redakcyjny')
     .items([
+      singleton(S, 'Strona główna', 'homePage', HomeIcon),
       S.listItem()
         .title('Aktualności')
         .icon(DocumentTextIcon)
@@ -28,29 +78,58 @@ export const structure: StructureResolver = (S) =>
             .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
         ),
       S.listItem()
-        .title('Odczyty wtorkowe (grafika z harmonogramem)')
+        .title('O Towarzystwie (Historia, Statut, Wydział…)')
+        .icon(FolderIcon)
+        .child(pagesIn(S, 'O Towarzystwie', ABOUT)),
+      S.listItem()
+        .title('Działalność (Odczyty, Sesje, Kursy)')
         .icon(CalendarIcon)
         .child(
-          S.documentList()
-            .title('Odczyty wtorkowe')
-            .filter('_type == "page" && slug.current == "odczyty"')
-            .apiVersion('2025-01-01'),
+          S.list()
+            .title('Działalność')
+            .items([
+              S.listItem()
+                .title('Odczyty wtorkowe i inne strony')
+                .icon(CalendarIcon)
+                .child(pagesIn(S, 'Odczyty, sesje, kursy', ACTIVITIES)),
+              S.listItem()
+                .title('Konkursy')
+                .icon(StarIcon)
+                .child(
+                  S.documentTypeList('contest')
+                    .title('Konkursy')
+                    .defaultOrdering([{ field: 'date', direction: 'desc' }]),
+                ),
+            ]),
         ),
       S.listItem()
-        .title('Konkursy')
-        .icon(StarIcon)
+        .title('Galeria (albumy ze zdjęciami)')
+        .icon(ImagesIcon)
         .child(
-          S.documentTypeList('contest')
-            .title('Konkursy')
+          S.documentTypeList('galleryAlbum')
+            .title('Albumy')
             .defaultOrdering([{ field: 'date', direction: 'desc' }]),
         ),
       S.listItem()
-        .title('Galeria')
-        .icon(ImagesIcon)
+        .title('Wydawnictwo')
+        .icon(BookIcon)
         .child(
-          S.documentTypeList('galleryImage')
-            .title('Galeria')
-            .defaultOrdering([{ field: 'order', direction: 'asc' }]),
+          S.list()
+            .title('Wydawnictwo')
+            .items([
+              S.listItem()
+                .title('Publikacje i serie')
+                .icon(BookIcon)
+                .child(
+                  S.documentTypeList('publication')
+                    .title('Publikacje')
+                    .defaultOrdering([{ field: 'order', direction: 'asc' }]),
+                ),
+              S.listItem()
+                .title('Strony: sprzedaż, Rocznik Krakowski…')
+                .icon(DocumentTextIcon)
+                .child(pagesIn(S, 'Strony wydawnictwa', PUBLISHING)),
+            ]),
         ),
       S.listItem()
         .title('Partnerzy')
@@ -62,14 +141,6 @@ export const structure: StructureResolver = (S) =>
               { field: 'tier', direction: 'asc' },
               { field: 'order', direction: 'asc' },
             ]),
-        ),
-      S.listItem()
-        .title('Wydawnictwo')
-        .icon(BookIcon)
-        .child(
-          S.documentTypeList('publication')
-            .title('Wydawnictwo')
-            .defaultOrdering([{ field: 'order', direction: 'asc' }]),
         ),
       S.listItem()
         .title('Mapa')
@@ -98,22 +169,27 @@ export const structure: StructureResolver = (S) =>
         ),
       S.divider(),
       S.listItem()
-        .title('Pozostałe')
+        .title('Ustawienia')
+        .icon(CogIcon)
         .child(
           S.list()
-            .title('Pozostałe')
+            .title('Ustawienia')
             .items([
-              S.documentTypeListItem('page').title('Strony (O Towarzystwie, Członkostwo…)'),
-              S.documentTypeListItem('category').title('Kategorie aktualności'),
+              singleton(S, 'Dane Towarzystwa (adres, kontakt, stopka, media)', 'siteSettings', CogIcon),
+              singleton(S, 'Menu główne', 'navigation', MenuIcon),
               S.listItem()
-                .title('Ustawienia strony (adres, kontakt, stopka)')
-                .id('siteSettings')
+                .title('Inne strony')
+                .icon(DocumentTextIcon)
                 .child(
-                  S.document()
-                    .schemaType('siteSettings')
-                    .documentId('siteSettings')
-                    .title('Ustawienia strony'),
+                  S.documentList()
+                    .title('Inne strony')
+                    .apiVersion('2025-01-01')
+                    .schemaType('page')
+                    .filter('_type == "page" && !(slug.current in $slugs)')
+                    .params({ slugs: GROUPED }),
                 ),
+              S.documentTypeListItem('page').title('Wszystkie strony (alfabetycznie)'),
+              S.documentTypeListItem('category').title('Kategorie aktualności'),
             ]),
         ),
     ])

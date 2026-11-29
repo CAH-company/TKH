@@ -21,7 +21,7 @@ export default async function SponsorsPage() {
           if (!list.length) return null
           return (
             <section key={tier} aria-labelledby={`tier-${tier}`}>
-              <h2 id={`tier-${tier}`} className="text-3xl font-semibold">
+              <h2 id={`tier-${tier}`} className="text-3xl font-bold">
                 {t.tiers[tier]}
               </h2>
               <ul className="mt-8 flex flex-wrap gap-6">

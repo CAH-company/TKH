@@ -21,10 +21,10 @@ function ContestCard({ c }: { c: ContestListItem }) {
         />
       )}
       <div>
-        <h3 className="text-xl font-semibold leading-snug">
+        <h3 className="text-xl font-bold leading-snug">
           <Link
             href={`/konkursy/${c.slug}/`}
-            className="text-ink no-underline after:absolute after:inset-0 group-hover:text-brick group-hover:underline"
+            className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent group-hover:underline"
           >
             {c.title}
           </Link>
@@ -44,7 +44,7 @@ export default async function ContestsPage() {
       <PageHeader title={t.contests} />
       <div className="container-page space-y-14 py-14">
         <section aria-labelledby="current-h">
-          <h2 id="current-h" className="text-3xl font-semibold">
+          <h2 id="current-h" className="text-3xl font-bold">
             {t.currentContests}
           </h2>
           {current.length ? (
@@ -59,7 +59,7 @@ export default async function ContestsPage() {
         </section>
         {archive.length > 0 && (
           <section aria-labelledby="archive-h">
-            <h2 id="archive-h" className="text-3xl font-semibold">
+            <h2 id="archive-h" className="text-3xl font-bold">
               {t.archiveContests}
             </h2>
             <ul className="mt-8 space-y-6">

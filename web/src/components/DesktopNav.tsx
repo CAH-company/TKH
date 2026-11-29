@@ -7,7 +7,7 @@ import { LuChevronDown } from 'react-icons/lu'
 import { isGroup, type NavEntry, type NavGroup } from '@/lib/nav'
 import { t } from '@/lib/dict'
 
-const linkCls = 'font-semibold text-ink no-underline hover:text-brick hover:underline'
+const linkCls = 'nav-link font-bold text-ink no-underline hover:text-accent'
 
 function Group({ group, pathname }: { group: NavGroup; pathname: string }) {
   const [open, setOpen] = useState(false)
@@ -44,10 +44,11 @@ function Group({ group, pathname }: { group: NavGroup; pathname: string }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className={`${linkCls} inline-flex items-center gap-1.5 ${active ? 'text-brick' : ''}`}
+        aria-current={active ? 'true' : undefined}
+        className={`${linkCls} inline-flex items-center gap-1.5 ${active ? 'text-accent' : ''}`}
       >
         {group.label}
-        <LuChevronDown aria-hidden className="mt-0.5 h-4 w-4" />
+        <LuChevronDown aria-hidden className={`mt-0.5 h-4 w-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
       <ul
         id={id}
@@ -60,7 +61,7 @@ function Group({ group, pathname }: { group: NavGroup; pathname: string }) {
               href={i.href}
               aria-current={pathname === i.href ? 'page' : undefined}
               onClick={() => setOpen(false)}
-              className="block px-5 py-2.5 font-semibold text-ink no-underline hover:bg-paper-2 hover:text-brick"
+              className="block px-5 py-2.5 font-bold text-ink no-underline hover:bg-paper-2 hover:text-accent"
             >
               {i.label}
             </Link>
@@ -83,8 +84,8 @@ export function DesktopNav({ entries }: { entries: NavEntry[] }) {
             <li key={e.href}>
               <Link
                 href={e.href}
-                aria-current={pathname === e.href ? 'page' : undefined}
-                className={`${linkCls} ${pathname.startsWith(e.href) ? 'text-brick' : ''}`}
+                aria-current={pathname === e.href ? 'page' : pathname.startsWith(e.href) ? 'true' : undefined}
+                className={`${linkCls} ${pathname.startsWith(e.href) ? 'text-accent' : ''}`}
               >
                 {e.label}
               </Link>

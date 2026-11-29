@@ -4,7 +4,9 @@ import { seo } from './objects/seo'
 import { simpleTable } from './objects/simpleTable'
 import { category } from './documents/category'
 import { contest } from './documents/contest'
-import { galleryImage } from './documents/galleryImage'
+import { galleryAlbum } from './documents/galleryAlbum'
+import { homePage } from './documents/homePage'
+import { navigation } from './documents/navigation'
 import { page } from './documents/page'
 import { place } from './documents/place'
 import { placeCategory } from './documents/placeCategory'
@@ -26,8 +28,10 @@ export const schemaTypes = [
   place,
   placeCategory,
   contest,
-  galleryImage,
+  galleryAlbum,
+  homePage,
+  navigation,
   siteSettings,
 ]
 
-export const singletonTypes = new Set(['siteSettings'])
+export const singletonTypes = new Set(['siteSettings', 'homePage', 'navigation'])

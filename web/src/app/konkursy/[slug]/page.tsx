@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getContest, getContests } from '@/sanity/fetch'
+import { BackLink } from '@/components/BackLink'
 import { PageHeader } from '@/components/PageHeader'
 import { RichText } from '@/components/RichText'
 import { SanityImg } from '@/components/SanityImg'
@@ -44,9 +44,7 @@ export default async function ContestPage({ params }: Props) {
         )}
         <RichText value={c.body} />
         <p className="mt-12">
-          <Link href="/konkursy/" className="font-semibold">
-            ← {t.contests}
-          </Link>
+          <BackLink href="/konkursy/">{t.contests}</BackLink>
         </p>
       </div>
     </>

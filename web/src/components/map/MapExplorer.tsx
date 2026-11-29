@@ -113,7 +113,7 @@ export function MapExplorer({
         </div>
 
         <section aria-labelledby="places-list" className="lg:max-h-[40rem] lg:overflow-y-auto">
-          <h2 id="places-list" className="text-2xl font-semibold">
+          <h2 id="places-list" className="text-2xl font-bold">
             {t.placesList} <span className="text-stone">({visible.length})</span>
           </h2>
           {visible.length === 0 ? (
@@ -125,7 +125,7 @@ export function MapExplorer({
                   <p className="text-sm font-semibold" style={{ color: p.color }}>
                     {p.categoryTitle}
                   </p>
-                  <h3 className="mt-1 text-xl font-semibold">
+                  <h3 className="mt-1 text-xl font-bold">
                     <Link href={`/miejsca/${p.slug}/`}>{p.name}</Link>
                   </h3>
                   {p.address && <p className="text-stone">{p.address}</p>}
@@ -136,7 +136,7 @@ export function MapExplorer({
                       document.getElementById('mapa-region')?.scrollIntoView({ block: 'nearest' })
                     }}
                     aria-pressed={selected === p.slug}
-                    className="mt-2 font-semibold text-brick underline underline-offset-4 hover:text-brick-dark"
+                    className="mt-2 font-semibold text-accent underline underline-offset-4 hover:text-accent-dark"
                   >
                     {t.showOnMap}
                     <span className="sr-only">: {p.name}</span>

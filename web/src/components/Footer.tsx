@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { SiteSettings } from '@/lib/types'
 import { t } from '@/lib/dict'
@@ -6,23 +5,17 @@ import { SocialIcon } from './SocialIcon'
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
-    <footer className="mt-24 border-t border-line bg-paper-2">
+    <footer className="mt-24 bg-ink text-white">
       <div className="container-page grid gap-10 py-14 md:grid-cols-3">
         <div>
-          <Link href="/" className="flex items-center gap-4 text-ink no-underline">
-            <Image
-              src="/brand/logo-t.png"
-              alt=""
-              width={64}
-              height={63}
-              className="h-16 w-auto shrink-0"
-            />
-            <span className="font-serif text-xl font-semibold leading-snug">{settings.name}</span>
+          <Link href="/" className="flex items-center gap-4 text-white no-underline">
+            <span aria-hidden className="monogram h-16 w-16 shrink-0 text-white" />
+            <span className="font-serif text-xl font-bold leading-snug">{settings.name}</span>
           </Link>
-          {settings.footerText && <p className="mt-4 text-stone">{settings.footerText}</p>}
+          {settings.footerText && <p className="mt-4 text-white/75">{settings.footerText}</p>}
         </div>
-        <address className="not-italic">
-          <p className="eyebrow">{t.contact}</p>
+        <address className="not-italic [&_a]:text-white [&_a]:underline [&_a:hover]:text-brass">
+          <p className="font-bold text-brass">{t.contact}</p>
           {settings.address && <p className="mt-3 whitespace-pre-line">{settings.address}</p>}
           {settings.email && (
             <p className="mt-2">
@@ -34,11 +27,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               <a href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a>
             </p>
           )}
-          {settings.nip && <p className="mt-3 text-sm text-stone">NIP {settings.nip}</p>}
+          {settings.nip && <p className="mt-3 text-sm text-white/75">NIP {settings.nip}</p>}
         </address>
         <div>
-          <p className="eyebrow">{t.quickLinks}</p>
-          <ul className="mt-3 space-y-2">
+          <p className="font-bold text-brass">{t.quickLinks}</p>
+          <ul className="mt-3 space-y-2 [&_a]:text-white [&_a]:underline [&_a:hover]:text-brass">
             <li>
               <Link href="/aktualnosci/">{t.news}</Link>
             </li>
@@ -71,7 +64,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-line py-5 text-center text-sm text-stone">
+      <div className="border-t border-white/15 py-5 text-center text-sm text-white/75">
         © {new Date().getFullYear()} {settings.shortName ?? settings.name}
       </div>
     </footer>

@@ -5,7 +5,7 @@ import { useEffect, useId, useState } from 'react'
 import { t } from '@/lib/dict'
 import { isGroup, type NavEntry } from '@/lib/nav'
 
-const itemCls = 'block py-3.5 text-lg font-semibold text-ink no-underline'
+const itemCls = 'block py-3.5 text-lg font-bold text-ink no-underline'
 
 export function MobileNav({ entries }: { entries: NavEntry[] }) {
   const [open, setOpen] = useState(false)
@@ -18,13 +18,13 @@ export function MobileNav({ entries }: { entries: NavEntry[] }) {
   }, [open])
 
   return (
-    <div className="lg:hidden">
+    <div className="shrink-0 lg:hidden">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="rounded-sm border border-ink px-4 py-2 font-semibold"
+        className="rounded-sm border-2 border-ink px-4 py-2 font-bold"
       >
         {open ? t.closeMenu : t.menu}
       </button>
@@ -38,7 +38,7 @@ export function MobileNav({ entries }: { entries: NavEntry[] }) {
           {entries.map((e) =>
             isGroup(e) ? (
               <li key={e.label} className="py-2">
-                <p className="eyebrow pt-2">{e.label}</p>
+                <p className="pt-2 font-bold text-accent">{e.label}</p>
                 <ul>
                   {e.items.map((i) => (
                     <li key={i.href}>

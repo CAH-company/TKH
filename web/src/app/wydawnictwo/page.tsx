@@ -27,13 +27,13 @@ export default async function PublicationsPage() {
       <div className="container-page space-y-14 py-14">
         <RichText value={withoutOldLinks(intro?.body)} />
         {pubs.length === 0 && <p className="text-stone">{t.noPublications}</p>}
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 md:gap-8 lg:grid-cols-4">
           {pubs.map((p) => (
             <PublicationCard key={p._id} pub={p} />
           ))}
         </div>
         <div className="border-t border-line pt-10">
-          <h2 className="text-2xl font-semibold">{t.shop}</h2>
+          <h2 className="text-2xl font-bold">{t.shop}</h2>
           <p className="mt-3 max-w-2xl text-stone">
             Aktualna oferta, ceny regularne i ceny dla członków Towarzystwa.
           </p>

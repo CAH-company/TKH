@@ -20,6 +20,7 @@ export type Body = PortableTextBlock[]
 
 export type PostListItem = {
   _id: string
+  _updatedAt?: string
   title: string
   slug: string
   publishedAt: string
@@ -130,9 +131,34 @@ export type ContestListItem = {
 
 export type Contest = ContestListItem & { body?: Body }
 
-export type GalleryItem = {
+
+export type HomeContent = {
+  heroLead?: string
+  readingsTitle?: string
+  readingsText?: string
+  readingsButton?: string
+  visitUsLead?: string
+  seo?: Seo
+}
+
+export type GalleryPhoto = SanityImage & { _key: string }
+
+export type GalleryAlbumListItem = {
   _id: string
-  caption?: string
+  title: string
+  slug: string
   date?: string
-  image: SanityImage
+  description?: string
+  count: number
+  cover?: SanityImage
+  first?: SanityImage
+}
+
+export type GalleryAlbum = Omit<GalleryAlbumListItem, 'cover' | 'first'> & {
+  images: GalleryPhoto[]
+}
+
+/** Menu as stored in Sanity, links already resolved to paths by the query. */
+export type NavConfig = {
+  entries?: { label: string; href?: string; children?: { label: string; href?: string }[] }[]
 }

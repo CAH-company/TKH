@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Lora, Source_Sans_3 } from 'next/font/google'
+import { Bitter, Public_Sans } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { getSettings } from '@/sanity/fetch'
@@ -9,10 +9,14 @@ import { t } from '@/lib/dict'
 import './globals.css'
 
 // Fonts are downloaded at build time and self-hosted – no requests to Google at runtime.
-const lora = Lora({ subsets: ['latin', 'latin-ext'], variable: '--font-lora', display: 'swap' })
-const sourceSans = Source_Sans_3({
+const bitter = Bitter({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-source-sans',
+  variable: '--font-bitter',
+  display: 'swap',
+})
+const publicSans = Public_Sans({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-public',
   display: 'swap',
 })
 
@@ -34,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export const viewport: Viewport = { themeColor: '#9a3b26' }
+export const viewport: Viewport = { themeColor: '#0a2a33' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings()
@@ -42,6 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: settings.name,
+    logo: `${siteUrl}/brand/logo-t.png`,
     alternateName: settings.shortName,
     url: siteUrl,
     email: settings.email,
@@ -57,7 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     sameAs: settings.social?.map((s) => s.url),
   }
   return (
-    <html lang="pl" className={`${lora.variable} ${sourceSans.variable}`}>
+    <html lang="pl" className={`${bitter.variable} ${publicSans.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#tresc"
