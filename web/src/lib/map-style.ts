@@ -24,6 +24,13 @@ const flavor = {
  * served from the same origin – the page never contacts third parties for the map.
  * `origin` is the site origin, e.g. window.location.origin.
  */
+/**
+ * Where krakow.pmtiles is served from. Default: the site itself (/map/krakow.pmtiles).
+ * On Cloudflare Pages (25 MiB per-file limit) set NEXT_PUBLIC_MAP_URL to the public R2 URL;
+ * web/scripts/postbuild.mjs then drops the file from the build output.
+ */
+const TILES_URL = process.env.NEXT_PUBLIC_MAP_URL
+
 export function buildMapStyle(origin: string): StyleSpecification {
   return {
     version: 8,
@@ -32,7 +39,7 @@ export function buildMapStyle(origin: string): StyleSpecification {
     sources: {
       protomaps: {
         type: 'vector',
-        url: `pmtiles://${origin}/map/krakow.pmtiles`,
+        url: `pmtiles://${TILES_URL || `${origin}/map/krakow.pmtiles`}`,
         attribution:
           '<a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© współtwórcy OpenStreetMap</a> · <a href="https://protomaps.com" target="_blank" rel="noopener noreferrer">Protomaps</a>',
       },

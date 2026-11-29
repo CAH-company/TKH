@@ -1,17 +1,15 @@
-import {
-  BookIcon,
-  CalendarIcon,
-  CogIcon,
-  DocumentTextIcon,
-  FolderIcon,
-  HomeIcon,
-  ImagesIcon,
-  MenuIcon,
-  PinIcon,
-  StarIcon,
-  TagIcon,
-  UsersIcon,
-} from '@sanity/icons'
+import { BookIcon } from '@sanity/icons/Book'
+import { CalendarIcon } from '@sanity/icons/Calendar'
+import { CogIcon } from '@sanity/icons/Cog'
+import { DocumentTextIcon } from '@sanity/icons/DocumentText'
+import { FolderIcon } from '@sanity/icons/Folder'
+import { HomeIcon } from '@sanity/icons/Home'
+import { ImagesIcon } from '@sanity/icons/Images'
+import { MenuIcon } from '@sanity/icons/Menu'
+import { PinIcon } from '@sanity/icons/Pin'
+import { StarIcon } from '@sanity/icons/Star'
+import { TagIcon } from '@sanity/icons/Tag'
+import { UsersIcon } from '@sanity/icons/Users'
 import type { ComponentType } from 'react'
 import type { StructureBuilder, StructureResolver } from 'sanity/structure'
 

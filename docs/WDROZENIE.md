@@ -42,7 +42,7 @@ Obecnie strona działa na Vercelu (projekt `quick-iron-ewk5gkn`) i to jest środ
 4. **Cloudflare Pages:** podłączyć repozytorium. Katalog: `web`. Build: `npx next build`. Wynik: `web/out`. Zmienne środowiskowe:
    - `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`
    - `NEXT_PUBLIC_SITE_URL` (adres produkcyjny; **bez tej zmiennej `robots.txt` blokuje indeksowanie**)
-5. Mapa: przenieść `krakow.pmtiles` do R2 (publiczny bucket z nagłówkami CORS i `Range`) i zmienić adres w `web/src/lib/map-style.ts`, albo zmniejszyć plik poniżej 25 MiB.
+5. **Mapa w R2** (kod jest już przygotowany, szczegóły w sekcji 4a poniżej).
 6. Nowy **Deploy Hook** w Cloudflare i nowy **webhook Sanity** (filtr typów poniżej).
 7. Przełączenie domeny `tmhzk.krakow.pl`. Potrzebne: kto dziś zarządza rejestracją i DNS. Przekierowania starych adresów są już w `web/public/_redirects` (Cloudflare) i `web/vercel.json`.
 8. Po przełączeniu: Google Search Console (zgłosić domenę i `sitemap.xml`).
@@ -50,6 +50,46 @@ Obecnie strona działa na Vercelu (projekt `quick-iron-ewk5gkn`) i to jest środ
 ### Filtr webhooka Sanity
 
 Dokumenty, które mają przebudowywać stronę: `post`, `page`, `publication`, `sponsor`, `siteSettings`, `place`, `placeCategory`, `contest`, **`galleryAlbum`, `homePage`, `navigation`** (usunąć `galleryImage`, typ już nie istnieje).
+
+## 4a. Mapa w Cloudflare R2 (przygotowane w kodzie)
+
+Plik `krakow.pmtiles` (35 MB) przekracza limit 25 MiB na plik w Cloudflare Pages. Kod jest przygotowany tak, żeby przy wdrożeniu wystarczyło ustawić jedną zmienną.
+
+Co robi kod:
+- `NEXT_PUBLIC_MAP_URL` ustawione: mapa na stronie pobiera kafelki z tego adresu, a po buildzie `web/scripts/postbuild.mjs` **usuwa plik z `web/out`** i dopisuje origin R2 do `connect-src` w `out/_headers` (CSP). Czcionki i sprite'y (1,2 MB) zostają na stronie.
+- `NEXT_PUBLIC_MAP_URL` nieustawione (Vercel, lokalnie): mapa działa jak dotąd, z `/map/krakow.pmtiles`.
+- Panel redakcyjny (wybór miejsca na mapie) ma analogiczną zmienną `SANITY_STUDIO_MAP_URL`.
+
+Kroki przy wdrożeniu:
+1. Cloudflare → R2 → utworzyć bucket (np. `tmhzk-mapa`), wgrać `web/public/map/krakow.pmtiles`.
+2. Włączyć dostęp publiczny: najlepiej własna subdomena (np. `kafelki.tmhzk.krakow.pl`), awaryjnie adres `r2.dev`.
+3. W ustawieniach bucketa dodać **CORS** (kafelki są czytane zakresami bajtów):
+   ```json
+   [{
+     "AllowedOrigins": ["https://www.tmhzk.krakow.pl"],
+     "AllowedMethods": ["GET", "HEAD"],
+     "AllowedHeaders": ["Range", "If-Match"],
+     "ExposeHeaders": ["ETag", "Content-Length", "Content-Range", "Accept-Ranges"],
+     "MaxAgeSeconds": 86400
+   }]
+   ```
+   (w testach dodać też `http://localhost:3000`).
+4. W Cloudflare Pages ustawić `NEXT_PUBLIC_MAP_URL=https://kafelki.tmhzk.krakow.pl/krakow.pmtiles`, w Studio `SANITY_STUDIO_MAP_URL` (to samo) i wdrożyć ponownie oba (`sanity deploy`).
+5. Sprawdzić `/mapa/`: kafelki mają się ładować z R2 (zakładka Network, odpowiedzi 206).
+
+Plik zostaje w repozytorium (`web/public/map`), bo służy też do lokalnej pracy. Cloudflare Pages ma limit 25 MiB na plik, a po buildzie plik jest usuwany z wyniku, więc limit nie przeszkadza.
+
+## 4b. Przenoszenie starych aktualności przez Towarzystwo
+
+Stare aktualności przenoszą redaktorzy po wdrożeniu (instrukcja: `docs/INSTRUKCJA-REDAKTORA.md`). Żeby stare linki nie dawały 404:
+- Aktualność ma pole **„Stary adres ze starej strony”** (`legacyUrl`).
+- Podczas builda `web/scripts/postbuild.mjs` czyta te pola z Sanity i dopisuje do `out/_redirects` przekierowania 301 ze starych adresów Joomli na nowe strony. Nie trzeba nic wdrażać po każdym wpisie, wystarczy zwykła przebudowa po publikacji.
+- Istniejące statyczne przekierowania (z `redirects.json`) mają pierwszeństwo. Dotyczy to starych adresów `/index.php/pl/13-aktualnosci/...`; jeśli nowy wpis ma slug taki jak w tej mapie, działa od razu.
+- Działa to na Cloudflare (`_redirects`). Na Vercelu (`vercel.json`) redirecty z Sanity nie są dopisywane.
+
+## 4c. Next.js przy wdrożeniu na Cloudflare (do zrobienia razem z deployem)
+
+Do ustalenia i sprawdzenia przy przenosinach: wersja Node na Cloudflare (zmienna `NODE_VERSION`), menedżer pakietów (pnpm: `corepack`/`PNPM_VERSION`) i polecenie builda z katalogu `web` (`npm run build` uruchamia też krok po buildzie), katalog wyjściowy `web/out`, ewentualna aktualizacja Next.js oraz test całej strony (menu, mapa, galeria, przekierowania) na adresie testowym Cloudflare przed przełączeniem domeny.
 
 ## 5. Co redaktorzy mogą edytować po wdrożeniu
 
@@ -71,20 +111,20 @@ Tytuły i opisy z CMS (pole SEO każdej strony), adresy kanoniczne, Open Graph i
 ## 7. Zanim przełączymy domenę (lista kontrolna)
 
 **Techniczne (wymagane):**
-- [ ] `sanity deploy` w `studio/` (bez tego redaktorzy nie mają nowego panelu).
-- [ ] Filtr webhooka Sanity zaktualizowany (pkt 4).
-- [ ] Mapa: R2 albo mniejszy plik (tylko Cloudflare).
+- [x] `sanity deploy` w `studio/` (zrobione 29.11.2026, https://tmhizk.sanity.studio/). Po zmianach schematów lub zmiennych `SANITY_STUDIO_*` wdrożyć ponownie.
+- [ ] Filtr webhooka Sanity zaktualizowany (pkt 4). Robimy przy przejściu na Cloudflare, razem z nowym hookiem.
+- [ ] Mapa: wgrać plik do R2 i ustawić `NEXT_PUBLIC_MAP_URL` / `SANITY_STUDIO_MAP_URL` (sekcja 4a; kod gotowy).
 - [ ] `NEXT_PUBLIC_SITE_URL` ustawione na hostingu produkcyjnym.
 - [ ] Usunięty tymczasowy token Sanity (`migration-temp`, sanity.io/manage → API → Tokens) i wpis `SANITY_WRITE_TOKEN` z `.env.local`.
 - [ ] Przeniesienie projektu Sanity i repozytorium na konto Towarzystwa.
 
 **Treść (do ustalenia z Towarzystwem):**
-- [ ] **Aktualności:** stare przekierowania 301 (`/index.php/pl/13-aktualnosci/...`) prowadzą do adresów `/aktualnosci/...`, których jeszcze nie ma, bo aktualności ze starej strony celowo pominięto (punkt 14 z uwag). Do czasu migracji linki ze starej strony dadzą 404.
+- [ ] **Aktualności:** przenoszą redaktorzy po wdrożeniu (sekcja 4b i instrukcja). Do czasu przeniesienia linki do starych aktualności dają 404.
 - [ ] Dane partnerów (nazwy odczytane z nazw plików logo) do potwierdzenia.
 - [ ] Nowe wersje PDF-ów (stare są nieaktualne).
 - [ ] Adres w ustawieniach: „ul. **Św.** Jana 12” powinno być „ul. **św.** Jana 12”.
 - [ ] Konta redaktorów w Sanity: osobne dla każdej osoby, logowanie z 2FA, role Administrator (1–2 osoby) / Editor.
-- [ ] Krótka instrukcja dla redaktorów.
+- [x] Krótka instrukcja dla redaktorów: `docs/INSTRUKCJA-REDAKTORA.md` (do dopracowania z Towarzystwem po wdrożeniu).
 
 **Dodatkowe (zalecane):**
 - [ ] Analityka bez cookies (Cloudflare Web Analytics).

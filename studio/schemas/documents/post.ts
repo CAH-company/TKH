@@ -45,6 +45,19 @@ export const post = defineType({
     defineField({ name: 'body', title: 'Treść', type: 'blockContent' }),
     defineField({ name: 'seo', title: 'SEO', type: 'seo' }),
     defineField({
+      name: 'legacyUrl',
+      title: 'Stary adres ze starej strony (opcjonalnie)',
+      description:
+        'Przy przenoszeniu starej aktualności wklej tu jej adres ze starej strony (np. https://www.tmhzk.krakow.pl/index.php/pl/13-aktualnosci/228-...). Dzięki temu stary link z Google i z publikacji będzie prowadził do nowej strony.',
+      type: 'string',
+      validation: (r) =>
+        r.custom((v) =>
+          !v || /^(https?:\/\/[^/\s]+)?\/[^\s]*$/.test(String(v).trim())
+            ? true
+            : 'Wklej cały adres ze starej strony albo samą ścieżkę zaczynającą się od /',
+        ),
+    }),
+    defineField({
       name: 'migratedFrom',
       title: 'Stary adres (Joomla)',
       type: 'string',

@@ -5,7 +5,7 @@ import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { Protocol } from 'pmtiles'
 import { layers, namedFlavor } from '@protomaps/basemaps'
-import { isNearKrakow, KRAKOW_CENTER, MAP_ORIGIN } from './map-config'
+import { isNearKrakow, KRAKOW_CENTER, MAP_ORIGIN, MAP_TILES_URL } from './map-config'
 
 type Geo = { _type?: 'geopoint'; lat?: number; lng?: number }
 
@@ -58,7 +58,7 @@ export default function GeopointInputImpl(props: ObjectInputProps<Geo>) {
         sources: {
           protomaps: {
             type: 'vector',
-            url: `pmtiles://${MAP_ORIGIN}/map/krakow.pmtiles`,
+            url: `pmtiles://${MAP_TILES_URL}`,
             attribution: '© współtwórcy OpenStreetMap · Protomaps',
           },
         },
