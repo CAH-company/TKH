@@ -15,3 +15,7 @@ studio/.sanity/
 scripts/migrate/.cache/
 *.tsbuildinfo
 studio/schema.json
+
+# documentation and AI notes stay local, not in the repository
+*.md
+docs/
