@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Bitter, Public_Sans } from 'next/font/google'
+import { Donegal_One, Public_Sans } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { getSettings } from '@/sanity/fetch'
@@ -9,7 +9,8 @@ import { t } from '@/lib/dict'
 import './globals.css'
 
 // Fonts are downloaded at build time and self-hosted – no requests to Google at runtime.
-const bitter = Bitter({
+const bitter = Donegal_One({
+  weight: '400',
   subsets: ['latin', 'latin-ext'],
   variable: '--font-bitter',
   display: 'swap',
