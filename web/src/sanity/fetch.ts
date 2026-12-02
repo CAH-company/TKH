@@ -26,7 +26,16 @@ import type {
 /** All data is fetched at build time (static export). */
 async function fetchOr<T>(query: string, params: Record<string, unknown>, fallback: T): Promise<T> {
   if (useSampleData) return fallback
-  return (await client.fetch<T>(query, params)) ?? fallback
+  // CI networks occasionally drop a TLS handshake (ECONNRESET); retry instead of failing the whole build.
+  const attempts = 5
+  for (let i = 1; ; i++) {
+    try {
+      return (await client.fetch<T>(query, params)) ?? fallback
+    } catch (error) {
+      if (i >= attempts) throw error
+      await new Promise((resolve) => setTimeout(resolve, 500 * i))
+    }
+  }
 }
 
 const today = () => new Date().toISOString().slice(0, 10)
